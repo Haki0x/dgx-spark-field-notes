@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+DEPLOY_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+ROOT_DIR="$(cd -- "$DEPLOY_DIR/.." && pwd)"
+TOOLS_VENV="${BENCH_TOOLS_VENV:-${HOME}/.local/share/laguna-s21/bench-tools}"
+CODEGEN="$TOOLS_VENV/bin/evalplus.codegen"
+KEY_FILE="$DEPLOY_DIR/secrets/vllm_api_key"
+RESULT_ROOT="$DEPLOY_DIR/bench-results/evalplus"
+MODEL="poolside/Laguna-S-2.1-NVFP4"
+SAMPLE_RELATIVE="humaneval/poolside--Laguna-S-2.1-NVFP4_openai_temp_0.0.jsonl"
+SAMPLE_HOST="$RESULT_ROOT/$SAMPLE_RELATIVE"
+EVAL_RESULT_HOST="${SAMPLE_HOST%.jsonl}_eval_results.json"
+EVAL_IMAGE="laguna-evalplus:0.3.1-arm64"
+EVAL_CACHE="${EVALPLUS_CACHE:-${HOME}/.cache/evalplus}"
+
+[[ -x "$CODEGEN" ]] || {
+  echo "EvalPlus is missing at $CODEGEN." >&2
+  exit 1
+}
+[[ -s "$KEY_FILE" ]] || {
+  echo "API key is missing at $KEY_FILE." >&2
+  exit 1
+}
+docker info >/dev/null
+mkdir -p "$RESULT_ROOT" "$EVAL_CACHE"
+
+export OPENAI_API_KEY="$(<"$KEY_FILE")"
+"$CODEGEN" "$MODEL" humaneval \
+  --root="$RESULT_ROOT" \
+  --backend=openai \
+  --base_url=http://127.0.0.1:8000/v1 \
+  --greedy
+
+[[ -s "$SAMPLE_HOST" ]] || {
+  echo "EvalPlus did not produce the expected sample file: $SAMPLE_HOST" >&2
+  exit 1
+}
+
+docker build \
+  --pull \
+  --no-cache \
+  -t "$EVAL_IMAGE" \
+  "$ROOT_DIR/bench/evalplus"
+
+docker run --rm \
+  --network none \
+  --read-only \
+  --tmpfs /tmp:rw,nosuid,nodev,noexec,size=4g \
+  --cap-drop ALL \
+  --security-opt no-new-privileges \
+  --pids-limit 512 \
+  --memory 16g \
+  --cpus 16 \
+  --user "$(id -u):$(id -g)" \
+  -e HOME=/tmp \
+  -v "$RESULT_ROOT:/results:rw" \
+  -v "$EVAL_CACHE:/tmp/.cache/evalplus:ro" \
+  "$EVAL_IMAGE" \
+  humaneval \
+  --samples="/results/$SAMPLE_RELATIVE" \
+  --parallel=16 \
+  --test_details \
+  | tee "$RESULT_ROOT/evaluate.log"
+
+python3 - "$EVAL_RESULT_HOST" "$RESULT_ROOT/gate-summary.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+source = Path(sys.argv[1])
+destination = Path(sys.argv[2])
+data = json.loads(source.read_text())
+task_results = data["eval"]
+total = len(task_results)
+base_passed = 0
+plus_passed = 0
+for rows in task_results.values():
+    if len(rows) != 1:
+        raise SystemExit("Expected exactly one greedy sample per HumanEval+ task.")
+    row = rows[0]
+    base_ok = row["base_status"] == "pass"
+    plus_ok = row["plus_status"] == "pass"
+    base_passed += int(base_ok)
+    plus_passed += int(base_ok and plus_ok)
+
+summary = {
+    "passed": total == 164 and base_passed / total >= 0.85 and plus_passed / total >= 0.80,
+    "source": str(source),
+    "total_tasks": total,
+    "base_passed": base_passed,
+    "base_pass_at_1": base_passed / total,
+    "plus_passed": plus_passed,
+    "humaneval_plus_pass_at_1": plus_passed / total,
+    "thresholds": {
+        "total_tasks": 164,
+        "base_pass_at_1": 0.85,
+        "humaneval_plus_pass_at_1": 0.80,
+    },
+}
+destination.write_text(json.dumps(summary, indent=2))
+print(json.dumps(summary, indent=2))
+if not summary["passed"]:
+    raise SystemExit(1)
+PY

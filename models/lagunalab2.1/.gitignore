@@ -1,0 +1,6 @@
+deploy/secrets/*
+!deploy/secrets/.gitkeep
+deploy/bench-results/*
+!deploy/bench-results/.gitkeep
+**/__pycache__/
+*.pyc

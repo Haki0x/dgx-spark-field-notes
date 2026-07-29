@@ -1,0 +1,53 @@
+name: laguna-s21
+
+services:
+  laguna:
+    image: laguna-s21-nvfp4:thinking-off
+    build:
+      context: ../container
+      pull: true
+    container_name: laguna-s21
+    restart: unless-stopped
+    init: true
+    gpus: all
+    ipc: host
+    shm_size: 32gb
+    stop_grace_period: 2m
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      stack:
+        soft: 67108864
+        hard: 67108864
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8000"
+      SERVE_PROFILE: ${SERVE_PROFILE:-interactive}
+      ENABLE_THINKING: "false"
+      REQUIRE_API_KEY: "1"
+      VLLM_API_KEY_FILE: /run/secrets/vllm_api_key
+    ports:
+      - "${BIND_IP:?BIND_IP must be set}:8000:8000"
+    volumes:
+      - "${MODEL_ROOT:-${HOME}/models/hf}:/models/hf:ro"
+      - "${FLASHINFER_CACHE_ROOT:-${HOME}/models/flashinfer-cache}:/root/.cache/flashinfer"
+    secrets:
+      - vllm_api_key
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          python3 -c 'import urllib.request;
+          k=open("/run/secrets/vllm_api_key").read().strip();
+          q=urllib.request.Request("http://127.0.0.1:8000/v1/models",
+          headers={"Authorization":"Bearer "+k});
+          assert urllib.request.urlopen(q,timeout=10).status == 200'
+      interval: 30s
+      timeout: 15s
+      retries: 5
+      start_period: 20m
+
+secrets:
+  vllm_api_key:
+    file: ./secrets/vllm_api_key

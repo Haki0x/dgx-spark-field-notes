@@ -1,0 +1,3654 @@
+{
+  "protocol": "hermes_bench_v1",
+  "profile": "unknown",
+  "base": "http://localhost:8000/v1",
+  "model": "poolside/Laguna-S-2.1-NVFP4",
+  "generated_at": "2026-07-29T19:28:58.766764+00:00",
+  "n_rows": 236,
+  "n_stream_c1": 0,
+  "median_decode_by_category": {},
+  "mean_decode_by_category": {},
+  "median_decode_by_depth": {},
+  "prose_floor_median": null,
+  "code_median": null,
+  "overall_median_decode_c1": null,
+  "overall_mean_decode_c1": null,
+  "rows": [
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": {
+        "error": "{\"error\":\"Unauthorized\"}"
+      },
+      "http": 401,
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown",
+      "paired_with": "stream"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": {
+        "error": "{\"error\":\"Unauthorized\"}"
+      },
+      "http": 401,
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown",
+      "paired_with": "stream"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": {
+        "error": "{\"error\":\"Unauthorized\"}"
+      },
+      "http": 401,
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown",
+      "paired_with": "stream"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": {
+        "error": "{\"error\":\"Unauthorized\"}"
+      },
+      "http": 401,
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown",
+      "paired_with": "stream"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": {
+        "error": "{\"error\":\"Unauthorized\"}"
+      },
+      "http": 401,
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown",
+      "paired_with": "stream"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": {
+        "error": "{\"error\":\"Unauthorized\"}"
+      },
+      "http": 401,
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown",
+      "paired_with": "stream"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": {
+        "error": "{\"error\":\"Unauthorized\"}"
+      },
+      "http": 401,
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown",
+      "paired_with": "stream"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": {
+        "error": "{\"error\":\"Unauthorized\"}"
+      },
+      "http": 401,
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown",
+      "paired_with": "stream"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 24000,
+      "actual_depth": null,
+      "gen": 1024,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "tool",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "code",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "json",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "category": "prose",
+      "target_depth": 64000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 2,
+      "concurrency": 1,
+      "profile": "unknown"
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.001,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.003,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 1000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.003,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.003,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.003,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.003,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 3000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.003,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "tool",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "code",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.003,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "json",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 96,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.003,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 0,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "method": "stream_concurrent",
+      "category": "prose",
+      "target_depth": 6000,
+      "actual_depth": null,
+      "gen": 384,
+      "run": 1,
+      "concurrency": 4,
+      "profile": "unknown",
+      "wall_s": 0.002,
+      "aggregate_tok_s": 0.0,
+      "median_decode_tok_s": null,
+      "workers": [
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "ok": false,
+          "error": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    }
+  ]
+}
