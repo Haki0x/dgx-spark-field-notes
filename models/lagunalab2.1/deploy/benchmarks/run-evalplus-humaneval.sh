@@ -13,7 +13,7 @@ SAMPLE_RELATIVE="humaneval/poolside--Laguna-S-2.1-NVFP4_openai_temp_0.0.jsonl"
 SAMPLE_HOST="$RESULT_ROOT/$SAMPLE_RELATIVE"
 EVAL_RESULT_HOST="${SAMPLE_HOST%.jsonl}_eval_results.json"
 EVAL_IMAGE="laguna-evalplus:0.3.1-arm64"
-EVAL_CACHE="${EVALPLUS_CACHE:-${HOME}/.cache/evalplus}"
+EVAL_CACHE_SEED="${EVALPLUS_CACHE_SEED:-${HOME}/.cache/evalplus}"
 
 [[ -x "$CODEGEN" ]] || {
   echo "EvalPlus is missing at $CODEGEN." >&2
@@ -24,7 +24,7 @@ EVAL_CACHE="${EVALPLUS_CACHE:-${HOME}/.cache/evalplus}"
   exit 1
 }
 docker info >/dev/null
-mkdir -p "$RESULT_ROOT" "$EVAL_CACHE"
+mkdir -p "$RESULT_ROOT"
 
 export OPENAI_API_KEY="$(<"$KEY_FILE")"
 "$CODEGEN" "$MODEL" humaneval \
@@ -38,11 +38,21 @@ export OPENAI_API_KEY="$(<"$KEY_FILE")"
   exit 1
 }
 
-docker build \
-  --pull \
-  --no-cache \
-  -t "$EVAL_IMAGE" \
-  "$ROOT_DIR/bench/evalplus"
+[[ -s "$EVAL_CACHE_SEED/HumanEvalPlus-v0.1.10.jsonl" ]] || {
+  echo "EvalPlus dataset cache is missing at $EVAL_CACHE_SEED." >&2
+  exit 1
+}
+
+if [[ "${LAGUNA_REBUILD_EVALPLUS_IMAGE:-0}" == "1" ]] \
+  || ! docker image inspect "$EVAL_IMAGE" >/dev/null 2>&1; then
+  docker build \
+    --pull \
+    --no-cache \
+    -t "$EVAL_IMAGE" \
+    "$ROOT_DIR/bench/evalplus"
+else
+  echo "Reusing existing EvalPlus sandbox image: $EVAL_IMAGE"
+fi
 
 docker run --rm \
   --network none \
@@ -56,8 +66,13 @@ docker run --rm \
   --user "$(id -u):$(id -g)" \
   -e HOME=/tmp \
   -v "$RESULT_ROOT:/results:rw" \
-  -v "$EVAL_CACHE:/tmp/.cache/evalplus:ro" \
+  -v "$EVAL_CACHE_SEED:/seed-cache:ro" \
+  --entrypoint /bin/sh \
   "$EVAL_IMAGE" \
+  -c 'mkdir -p /tmp/.cache/evalplus \
+      && cp -a /seed-cache/. /tmp/.cache/evalplus/ \
+      && exec evalplus.evaluate "$@"' \
+  evalplus-sandbox \
   humaneval \
   --samples="/results/$SAMPLE_RELATIVE" \
   --parallel=16 \
@@ -87,7 +102,7 @@ for rows in task_results.values():
 
 summary = {
     "passed": total == 164 and base_passed / total >= 0.85 and plus_passed / total >= 0.80,
-    "source": str(source),
+    "source": source.name,
     "total_tasks": total,
     "base_passed": base_passed,
     "base_pass_at_1": base_passed / total,
@@ -99,7 +114,7 @@ summary = {
         "humaneval_plus_pass_at_1": 0.80,
     },
 }
-destination.write_text(json.dumps(summary, indent=2))
+destination.write_text(json.dumps(summary, indent=2) + "\n")
 print(json.dumps(summary, indent=2))
 if not summary["passed"]:
     raise SystemExit(1)

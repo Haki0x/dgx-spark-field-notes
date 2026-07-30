@@ -1,9 +1,8 @@
-# DGX Spark AI Lab
+# DGX Spark Field Notes
 
-This repository tracks the models, experiments, deployment configurations, and
-benchmark results I run on an NVIDIA DGX Spark. It is both a working lab
-notebook and a reproducible record of what was tested, how it was configured,
-and what happened.
+This is my working notebook for the models, experiments, deployment
+configurations, and benchmark results I run on an NVIDIA DGX Spark. The aim is
+practical: preserve what I tried, how I ran it, and what actually happened.
 
 The goal is to make every experiment easy to revisit, compare, and reproduce
 without relying on shell history or memory.
@@ -12,7 +11,10 @@ without relying on shell history or memory.
 
 | Model | Focus | Documentation |
 | --- | --- | --- |
-| Laguna S 2.1 | Local container build, vLLM serving, tool calling, and capability/performance benchmarks | [Overview](models/lagunalab2.1/README.md) · [Benchmark plan](models/lagunalab2.1/BENCHMARK_PLAN.md) · [Runbook](models/lagunalab2.1/laguna-s21-runbook.md) · [Activity log](models/lagunalab2.1/laguna-s21-install-log.md) |
+| Laguna S 2.1 | Local container build, vLLM serving, tool calling, and capability/performance benchmarks | [Overview](models/lagunalab2.1/README.md) · [Results](models/lagunalab2.1/results/README.md) · [Benchmark plan](models/lagunalab2.1/BENCHMARK_PLAN.md) · [Runbook](models/lagunalab2.1/laguna-s21-runbook.md) · [Activity log](models/lagunalab2.1/laguna-s21-install-log.md) |
+
+The first experiment’s [short write-up](X_ARTICLE.md) is also available as a
+draft for X.
 
 ## Repository layout
 
@@ -44,6 +46,13 @@ For each meaningful run, record:
 Prefer committed scripts and configuration over copied command transcripts.
 Use pinned revisions and exact paths whenever reproducibility depends on them.
 Clearly distinguish completed work and measured results from planned work.
+
+## Public-repository hygiene
+
+Only curated results belong in Git. Credentials, raw responses, generated
+programs, service logs, hostnames, private addresses, user paths, environment
+dumps, and local runtime state stay ignored. Public result snapshots use
+generic hardware labels and are checked before publication.
 
 ## Adding an experiment
 

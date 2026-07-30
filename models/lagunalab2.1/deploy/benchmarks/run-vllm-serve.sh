@@ -342,5 +342,6 @@ done
 dashboard_file="$RESULT_DIR/dashboard-$run_id.html"
 python3 "$SCRIPT_DIR/generate-vllm-dashboard.py" \
   --output "$dashboard_file" \
+  --qualification-dir "$DEPLOY_DIR/bench-results" \
   "${result_files[@]}"
 echo "Dashboard: $dashboard_file"

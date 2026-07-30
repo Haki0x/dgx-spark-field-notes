@@ -104,9 +104,11 @@ cd models/lagunalab2.1/deploy
 This runs:
 
 1. authentication/model/thinking-off smoke;
-2. native Poolside tool parsing;
-3. the same-GB10 Hermes serving protocol;
-4. all 164 HumanEval+ tasks, with generated code executed inside a
+2. native Poolside tool parsing and two-turn tool-result replay;
+3. mixed-length concurrent request isolation;
+4. generated 32K-token semantic fact recall;
+5. the same-GB10 Hermes serving protocol;
+6. all 164 HumanEval+ tasks, with generated code executed inside a
    network-disabled restricted container.
 
 Only a complete pass creates

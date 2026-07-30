@@ -234,3 +234,44 @@ Secrets are intentionally not recorded here.
 - Passed a read-only agent-loop smoke test: Laguna selected Pi's `read` tool,
   Pi read `README.md`, and Laguna returned its first Markdown heading in the
   following turn.
+
+### DS4-inspired correctness qualification
+
+- Reviewed the complete DS4 test, evaluation, quality, release-QA, and speed
+  surfaces at pinned commit
+  `54b36ed9ba42da31b24f2d1a5feb075c2475dbb1`.
+- Added independent OpenAI-compatible adaptations for semantic long-context
+  recall, mixed-length concurrent request isolation, and multi-turn tool-result
+  replay.
+- Kept engine-specific CUDA/Metal, quantization, placement, sampling, and
+  model-family fixtures out of this vLLM deployment repository.
+- Passed the expanded live native-tool gate: 6/6 cases, including a complete
+  tool-call/result/final-answer round trip with no reasoning output.
+- Passed the live concurrent gate: 4/4 duplicate pairs and 8/8 requests across
+  streaming and non-streaming prompts from 91 to 9,972 tokens.
+- Passed the live semantic recall gate at 32,750 actual prompt tokens: 12/12
+  distributed facts recovered exactly, with no reasoning output.
+- Added public-artifact validation, relative release-marker paths, ignored raw
+  captures, and dashboard qualification cards. A tracked-file scan found no
+  user home paths or private network addresses.
+
+### Full qualification and context sweep
+
+- Kept the original DFlash-only container entrypoint and serving image in
+  place; no target-only A/B reload was used.
+- Ran the pinned `llm_context_benchmarks` OpenAI-compatible cold-prefill sweep
+  from 0.5K through 128K with 128 output tokens. Prompt throughput peaked at
+  3,129.6 tok/s at 16K and measured 1,920.5 tok/s at 128K; 128K generation
+  measured 23.2 tok/s.
+- Passed semantic recall at 32,750, 130,999, and 239,935 actual prompt tokens,
+  recovering all 12 distributed facts exactly at every depth with no reasoning
+  output.
+- Passed the complete Hermes serving gate with a 23.21 tok/s overall
+  single-stream median, 45.91 tok/s code median, 19.61 tok/s prose floor, and
+  zero failed rows.
+- Evaluated all 164 greedy EvalPlus samples in a network-disabled,
+  capability-dropped container: 154/164 HumanEval (93.90%) and 148/164
+  HumanEval+ (90.24%).
+- Regenerated the final serving dashboard and published only a curated chart,
+  dashboard, CSV, and compact summary. Raw responses, generated programs,
+  logs, and operator-local metadata remain ignored.

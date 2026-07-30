@@ -17,6 +17,25 @@ fp8 KV), prefix caching + chunked prefill, batched 8192, FLASHINFER attention,
 262,144 context, `top_k=20` temp 0.7 top_p 0.95, `VLLM_USE_DEEP_GEMM=0`
 (measured inert on this path; pinned for explicitness).
 
+## Quantization path
+
+The server does not pass a `--quantization` override. vLLM automatically reads
+the checkpoint's `quantization_config` and loads it through
+`compressed-tensors`. The checkpoint default is **expert-only W4A4 NVFP4**:
+
+- the 256 routed experts' `gate_proj`, `up_proj`, and `down_proj` weights and
+  input activations use NVFP4 with group size 16 and FP8 scales;
+- attention projections, the shared expert, router/gates, the first dense MLP
+  layer, and `lm_head` remain BF16;
+- the KV cache is separately configured as FP8 with `--kv-cache-dtype fp8`.
+
+This is the checkpoint's default quantization layout, not full-model NVFP4.
+Runtime verification with the pinned vLLM 0.25.1 build reports
+`quantization=compressed-tensors`, `moe_backend='auto'`, and selection of the
+native `FLASHINFER_CUTLASS` NVFP4 MoE backend. No experimental backend is
+explicitly requested; in particular, the FlashInfer B12X backend is not
+selected.
+
 ## Build
 
 Weights stay on the host. Never bake model weights into the image.

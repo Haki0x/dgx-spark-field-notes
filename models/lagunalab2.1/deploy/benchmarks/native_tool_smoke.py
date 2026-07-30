@@ -5,11 +5,12 @@ from __future__ import annotations
 
 import json
 import os
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+from benchmark_http import assistant_message, load_api_key, post_json, reasoning_text
+from public_artifact import write_public_json
 
 
 DEPLOY_DIR = Path(__file__).resolve().parents[1]
@@ -151,7 +152,24 @@ def parse_arguments(value: Any) -> dict[str, Any]:
     raise ValueError(f"Unsupported function arguments: {value!r}")
 
 
-def call(case: dict[str, Any], api_key: str) -> dict[str, Any]:
+def request_chat(
+    body: dict[str, Any],
+    api_key: str,
+    timeout: float = 300.0,
+) -> dict[str, Any]:
+    return post_json(
+        f"{BASE_URL}/chat/completions",
+        body,
+        api_key,
+        timeout,
+    )
+
+
+def call(
+    case: dict[str, Any],
+    api_key: str,
+    requester: Any = request_chat,
+) -> dict[str, Any]:
     body = {
         "model": MODEL,
         "messages": [{"role": "user", "content": case["prompt"]}],
@@ -161,24 +179,8 @@ def call(case: dict[str, Any], api_key: str) -> dict[str, Any]:
         "temperature": 0,
         "max_tokens": 256,
     }
-    request = urllib.request.Request(
-        f"{BASE_URL}/chat/completions",
-        data=json.dumps(body).encode(),
-        method="POST",
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-    )
     try:
-        with urllib.request.urlopen(request, timeout=300) as response:
-            payload = json.load(response)
-    except urllib.error.HTTPError as error:
-        return {
-            "name": case["name"],
-            "passed": False,
-            "error": f"HTTP {error.code}: {error.read().decode(errors='replace')[:500]}",
-        }
+        payload = requester(body, api_key)
     except Exception as error:  # noqa: BLE001 - report transport failures
         return {
             "name": case["name"],
@@ -186,20 +188,14 @@ def call(case: dict[str, Any], api_key: str) -> dict[str, Any]:
             "error": f"{type(error).__name__}: {error}",
         }
 
-    message = payload["choices"][0]["message"]
+    message = assistant_message(payload)
     calls = message.get("tool_calls") or []
-    reasoning = (
-        message.get("reasoning")
-        or message.get("reasoning_content")
-        or ""
-    )
+    reasoning = reasoning_text(message)
 
     result: dict[str, Any] = {
         "name": case["name"],
         "passed": False,
         "reasoning_chars": len(reasoning),
-        "content": message.get("content"),
-        "tool_calls": calls,
     }
     if reasoning:
         result["error"] = "Reasoning was emitted while thinking should be off."
@@ -233,24 +229,124 @@ def call(case: dict[str, Any], api_key: str) -> dict[str, Any]:
     return result
 
 
+def tool_round_trip(
+    api_key: str,
+    requester: Any = request_chat,
+) -> dict[str, Any]:
+    case_name = "tool_result_round_trip"
+    path = "/srv/app/replay.txt"
+    sentinel = "LAGUNA_TOOL_RESULT_6F2C9A"
+    first_body = {
+        "model": MODEL,
+        "messages": [
+            {
+                "role": "user",
+                "content": (
+                    f"Use read_file to read exactly {path}. After the tool "
+                    "returns, report the value it contains."
+                ),
+            }
+        ],
+        "tools": TOOLS,
+        "tool_choice": "auto",
+        "parallel_tool_calls": False,
+        "temperature": 0,
+        "max_tokens": 256,
+    }
+    result: dict[str, Any] = {
+        "name": case_name,
+        "passed": False,
+        "first_turn_call_valid": False,
+        "final_value_present": False,
+        "final_extra_tool_calls": 0,
+        "reasoning_chars": 0,
+    }
+
+    try:
+        first_payload = requester(first_body, api_key)
+        first_message = assistant_message(first_payload)
+        first_calls = first_message.get("tool_calls") or []
+        first_reasoning = reasoning_text(first_message)
+        result["reasoning_chars"] = len(first_reasoning)
+        if len(first_calls) != 1:
+            result["error"] = (
+                f"First turn expected one tool call, got {len(first_calls)}."
+            )
+            return result
+
+        call_data = first_calls[0]
+        function = call_data.get("function") or {}
+        arguments = parse_arguments(function.get("arguments"))
+        call_id = call_data.get("id")
+        first_valid = (
+            isinstance(call_id, str)
+            and bool(call_id)
+            and function.get("name") == "read_file"
+            and arguments == {"path": path}
+            and not first_reasoning
+        )
+        result["first_turn_call_valid"] = first_valid
+        if not first_valid:
+            result["error"] = "First-turn tool call or arguments did not match."
+            return result
+
+        replayed_assistant = {
+            "role": "assistant",
+            "content": first_message.get("content"),
+            "tool_calls": first_calls,
+        }
+        second_body = {
+            **first_body,
+            "messages": [
+                first_body["messages"][0],
+                replayed_assistant,
+                {
+                    "role": "tool",
+                    "tool_call_id": call_id,
+                    "name": "read_file",
+                    "content": json.dumps({"value": sentinel}),
+                },
+            ],
+        }
+        second_payload = requester(second_body, api_key)
+        second_message = assistant_message(second_payload)
+        second_reasoning = reasoning_text(second_message)
+        second_calls = second_message.get("tool_calls") or []
+        content = second_message.get("content") or ""
+        result["reasoning_chars"] += len(second_reasoning)
+        result["final_value_present"] = sentinel in content
+        result["final_extra_tool_calls"] = len(second_calls)
+        result["passed"] = (
+            result["first_turn_call_valid"]
+            and result["final_value_present"]
+            and result["final_extra_tool_calls"] == 0
+            and result["reasoning_chars"] == 0
+        )
+        if not result["passed"]:
+            result["error"] = (
+                "Tool-result replay did not produce a clean final answer."
+            )
+        return result
+    except Exception as error:  # noqa: BLE001 - report the failed stage
+        result["error"] = f"{type(error).__name__}: {error}"
+        return result
+
+
 def main() -> None:
-    api_key = KEY_FILE.read_text(encoding="utf-8").strip()
-    if not api_key:
-        raise SystemExit(f"API key is empty at {KEY_FILE}")
+    api_key = load_api_key(KEY_FILE)
 
     rows = [call(case, api_key) for case in CASES]
+    rows.append(tool_round_trip(api_key))
     summary = {
-        "benchmark": "laguna_native_tool_smoke_v1",
+        "benchmark": "laguna_native_tool_smoke_v2",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "base_url": BASE_URL,
         "model": MODEL,
         "passed": all(row["passed"] for row in rows),
         "passed_cases": sum(bool(row["passed"]) for row in rows),
         "total_cases": len(rows),
         "rows": rows,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    write_public_json(OUT, summary)
     print(json.dumps(summary, indent=2))
     if not summary["passed"]:
         raise SystemExit(1)

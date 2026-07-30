@@ -1,6 +1,10 @@
+# Operator-local credentials and generated evidence never belong in Git.
 deploy/secrets/*
 !deploy/secrets/.gitkeep
 deploy/bench-results/*
 !deploy/bench-results/.gitkeep
+deploy/.env
+deploy/compose.override.yaml
+deploy/*.local
 **/__pycache__/
 *.pyc

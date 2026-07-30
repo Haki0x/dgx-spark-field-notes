@@ -76,7 +76,38 @@ Run `./benchmarks/run-vllm-serve.sh --help` for context accounting, natural-EOS,
 request-rate, output-directory, and additional examples. JSON results and
 console logs are written under `deploy/bench-results/vllm-serve/`. After the
 last test cell, the runner also creates a standalone HTML dashboard with
-prefill-throughput and token-generation graphs.
+prefill-throughput and token-generation graphs. When qualification summaries
+exist, the dashboard also shows authentication, tools and tool-result replay,
+concurrent isolation, long-context recall, Hermes, and HumanEval+ as
+independent status cards.
+After the full required suite passes, `dashboard-latest.html` is regenerated
+from the available serving JSON files so it includes the final HumanEval+ and
+release-gate state.
+
+The required pre-exposure command includes a generated 32K-token semantic
+recall case and an eight-request mixed-length isolation wave. For a deeper
+long-context sweep:
+
+```bash
+python3 ./benchmarks/long_context_smoke.py \
+  --targets 32768,131072,240000 \
+  --output ./bench-results/long-context/depth-summary.json
+```
+
+For a comparable cold-prefill and generation-throughput sweep using the
+OpenAI-compatible runner from
+[llm_context_benchmarks](https://github.com/ivanfioravanti/llm_context_benchmarks):
+
+```bash
+./benchmarks/run-openai-context-benchmark.sh
+```
+
+The runner pins upstream commit
+`622aabc424ac9783f18c7db8621f8422d20250a7`, defaults to 0.5K through 128K
+contexts, and disables the upstream batch sweep because concurrent isolation is
+already covered separately. It runs from a temporary checkout and retains only
+the CSV, chart, table, and X-post outputs. Host-derived labels and raw hardware
+metadata are not retained.
 
 After the benchmark results have been reviewed and the release marker has been
 created:
@@ -113,3 +144,11 @@ thinking-off lane: `enable_thinking=true`, `preserve_thinking=true`,
 non-`none` `reasoning_effort`, and per-request chat templates are rejected
 with HTTP 400. Unknown top-level chat fields and unknown
 `chat_template_kwargs` are also rejected rather than silently ignored.
+
+## Public result hygiene
+
+Secrets, raw responses, generated code, logs, dashboards, parity captures, and
+release markers are ignored by Git. Required summaries are checked before the
+release marker is written and reject credential fields, user-specific paths,
+and private network addresses. Public summaries intentionally omit hostnames,
+usernames, absolute paths, environment dumps, and effective command lines.

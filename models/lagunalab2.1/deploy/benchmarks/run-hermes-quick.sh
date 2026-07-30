@@ -51,11 +51,11 @@ passed = (
 )
 summary = {
     "passed": passed,
-    "source": str(source),
+    "source": source.name,
     "metrics": metrics,
     "thresholds": thresholds,
 }
-destination.write_text(json.dumps(summary, indent=2))
+destination.write_text(json.dumps(summary, indent=2) + "\n")
 print(json.dumps(summary, indent=2))
 if not passed:
     raise SystemExit(1)

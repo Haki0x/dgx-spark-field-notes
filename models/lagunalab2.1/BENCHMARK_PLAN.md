@@ -10,7 +10,9 @@ cd models/lagunalab2.1/deploy
 ```
 
 The tailnet release marker is created only if every result artifact exists and
-reports a pass.
+reports a pass. When serving-performance JSON files exist, the completed suite
+also refreshes `deploy/bench-results/vllm-serve/dashboard-latest.html` with the
+final qualification status.
 
 ## Required installation gate
 
@@ -23,9 +25,24 @@ reports a pass.
    - requests use the OpenAI `tools` array;
    - vLLM must return parsed `tool_calls`, not tool markup in prose;
    - exact function names and arguments are checked;
+   - one two-turn case replays the assistant tool call and a synthetic tool
+     result, then requires the final answer to use that result without another
+     tool call;
    - a relevance-control prompt must not call an unrelated tool;
    - no reasoning field may be emitted.
-3. Hermes quick serving benchmark:
+3. Concurrent correctness:
+   - four duplicate pairs run in one eight-request mixed-length wave;
+   - streaming and non-streaming requests are both exercised;
+   - every response must return its pair-specific sentinel;
+   - duplicates must match in content, finish reason, reasoning, and completion
+     token count.
+4. Long-context semantic recall:
+   - the default gate generates a fresh approximately 32K-token archive;
+   - twelve facts are distributed from the first scene through the last;
+   - the answer must contain every fact in exact `Name=CODE` form, in order,
+     with no extra text;
+   - only the compact score and an output hash are saved.
+5. Hermes quick serving benchmark:
    - this is the upstream recipe author's same-model/same-GB10 protocol;
    - it measures TTFT, single-stream decode, and four-stream aggregate
      throughput across tool, code, JSON, and prose prompt shapes;
@@ -46,6 +63,31 @@ Poolside Laguna chat endpoint and does not use a Hermes model or template.
 
 ## Optional deeper qualification
 
+- OpenAI-compatible context throughput:
+
+  ```bash
+  cd models/lagunalab2.1/deploy
+  ./benchmarks/run-openai-context-benchmark.sh
+  ```
+
+  This uses the Apache-2.0
+  [llm_context_benchmarks](https://github.com/ivanfioravanti/llm_context_benchmarks)
+  OpenAI-compatible runner pinned at commit
+  `622aabc424ac9783f18c7db8621f8422d20250a7`. It measures cold-prefill TTFT,
+  prompt throughput, and decode throughput from 0.5K through 128K tokens. The
+  wrapper suppresses host-derived labels, omits raw hardware metadata, and
+  skips the redundant upstream batch sweep.
+- Long-context depth sweep:
+
+  ```bash
+  cd models/lagunalab2.1/deploy
+  python3 benchmarks/long_context_smoke.py \
+    --targets 32768,131072,240000 \
+    --output bench-results/long-context/depth-summary.json
+  ```
+
+  This is a semantic recall sweep, separate from synthetic prompt-throughput
+  measurements.
 - [Berkeley BFCL V4](https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard):
   standardized function/tool calling through a pre-existing OpenAI-compatible
   endpoint. Report the exact handler because Laguna requires the native
@@ -61,3 +103,21 @@ Serving throughput, generated-code correctness, tool-call serialization, and
 repository-level issue resolution fail independently. A passing aggregate can
 hide a broken parser or a slow serving configuration, so results are recorded
 separately.
+
+## Public artifact policy
+
+Secrets and raw benchmark evidence remain ignored under `deploy/bench-results/`
+and `deploy/secrets/`. Gate summaries are validated before use and may contain
+only model/configuration labels, generic DGX Spark context, timestamps, and
+metrics. They must not contain credentials, hostnames, private addresses,
+usernames, home-directory paths, environment dumps, or command lines. The
+release marker stores result paths relative to `bench-results/`.
+
+## DS4 test-design reference
+
+The long-context, concurrent-isolation, and multi-turn tool replay checks are
+independent OpenAI-compatible Python adaptations inspired by the MIT-licensed
+[DS4 test suite](https://github.com/antirez/ds4/tree/54b36ed9ba42da31b24f2d1a5feb075c2475dbb1/tests)
+and its embedded server tests, reviewed at commit
+`54b36ed9ba42da31b24f2d1a5feb075c2475dbb1`. DS4 model fixtures, prompts,
+machine metadata, and engine-specific CUDA/Metal tests are not copied.

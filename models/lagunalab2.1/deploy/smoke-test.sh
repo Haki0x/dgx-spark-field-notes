@@ -154,7 +154,7 @@ echo "Thinking re-enable attempts rejected: PASS"
 echo "Empty thinking history blocks omitted: PASS"
 printf 'Model response: %s\n' "$content"
 
-python3 - "$RESULT_FILE" "$BASE_URL" "$MODEL" <<'PY'
+python3 - "$RESULT_FILE" "$MODEL" <<'PY'
 import json
 import sys
 from datetime import datetime, timezone
@@ -163,8 +163,7 @@ from pathlib import Path
 result = {
     "benchmark": "laguna_authenticated_smoke_v1",
     "generated_at": datetime.now(timezone.utc).isoformat(),
-    "base_url": sys.argv[2],
-    "model": sys.argv[3],
+    "model": sys.argv[2],
     "passed": True,
     "authentication": True,
     "model_identity": True,
@@ -177,5 +176,5 @@ result = {
 }
 path = Path(sys.argv[1])
 path.parent.mkdir(parents=True, exist_ok=True)
-path.write_text(json.dumps(result, indent=2))
+path.write_text(json.dumps(result, indent=2) + "\n")
 PY

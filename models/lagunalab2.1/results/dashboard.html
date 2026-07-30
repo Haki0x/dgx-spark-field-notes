@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laguna vLLM Performance Dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #081018;
+      --panel: #101c27;
+      --panel-2: #152534;
+      --line: #294052;
+      --text: #e8f1f5;
+      --muted: #8da6b5;
+      --cyan: #43d6c5;
+      --blue: #57a8ff;
+      --violet: #b88cff;
+      --orange: #ffae57;
+      --red: #ff6b73;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(67, 214, 197, .12), transparent 32rem),
+        radial-gradient(circle at 94% 8%, rgba(87, 168, 255, .11), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { width: min(1480px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 60px; }
+    header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 6px 0 5px; font-size: clamp(28px, 4vw, 48px); letter-spacing: -.04em; }
+    h2 { margin: 0; font-size: 19px; letter-spacing: -.015em; }
+    p { margin: 0; }
+    .subtitle, .timestamp, .note { color: var(--muted); }
+    .timestamp { text-align: right; font-variant-numeric: tabular-nums; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .qualification-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .qualification {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(8, 16, 24, .32);
+      padding: 13px 14px;
+    }
+    .qualification-name { font-weight: 700; }
+    .qualification-detail { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .qualification-status { margin-top: 7px; font-size: 12px; font-weight: 750; }
+    .metric, .panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(21, 37, 52, .96), rgba(13, 25, 35, .96));
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .18);
+    }
+    .metric { border-radius: 14px; padding: 17px 18px; min-height: 108px; }
+    .metric-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .metric-value { margin-top: 7px; font-size: 27px; font-weight: 760; font-variant-numeric: tabular-nums; }
+    .metric-detail { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .panel { border-radius: 16px; padding: 20px; overflow: hidden; }
+    .panel-head { display: flex; justify-content: space-between; gap: 18px; align-items: start; margin-bottom: 12px; }
+    .note { font-size: 12px; max-width: 62ch; margin-top: 5px; }
+    .chart { min-height: 390px; }
+    svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .grid-line { stroke: var(--line); stroke-width: 1; opacity: .72; }
+    .axis-label { fill: var(--muted); font-size: 11px; }
+    .point { stroke: var(--panel); stroke-width: 3; transition: r .15s ease; }
+    .point:hover { r: 7; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 7px 0 0 54px; color: var(--muted); font-size: 12px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 16px; height: 3px; border-radius: 999px; }
+    .table-panel { margin-top: 18px; padding: 0; }
+    .table-title { padding: 20px 20px 13px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 12px 14px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; background: rgba(8, 16, 24, .35); }
+    th:first-child, td:first-child { text-align: left; padding-left: 20px; }
+    tbody tr:hover { background: rgba(87, 168, 255, .045); }
+    .ok { color: var(--cyan); }
+    .fail { color: var(--red); }
+    footer { color: var(--muted); font-size: 12px; margin-top: 16px; }
+    code { color: #bce8ff; }
+    @media (max-width: 1040px) {
+      .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      main { width: min(100% - 20px, 1480px); padding-top: 20px; }
+      header { display: block; }
+      .timestamp { text-align: left; margin-top: 12px; }
+      .summary { grid-template-columns: 1fr; }
+      .panel { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="eyebrow">DGX Spark · vLLM serving benchmark</div>
+      <h1>Laguna performance</h1>
+      <p class="subtitle" id="subtitle"></p>
+    </div>
+    <div class="timestamp" id="timestamp"></div>
+  </header>
+
+  <section class="summary" id="summary"></section>
+
+  <section class="panel" id="qualification-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Correctness qualification</h2>
+        <p class="note">Independent gates remain separate from performance so throughput cannot hide a correctness regression.</p>
+      </div>
+    </div>
+    <div class="qualification-grid" id="qualification-grid"></div>
+  </section>
+
+  <section class="charts">
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Effective prefill throughput</h2>
+          <p class="note">Actual server-reported prompt tokens divided by client TTFT. This includes scheduling and first-token overhead, so it is an end-to-end prefill indicator rather than kernel-only throughput.</p>
+        </div>
+      </div>
+      <div class="chart" id="prefill-chart"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Generation speed</h2>
+          <p class="note">Steady decode speed is <code>1000 / mean TPOT ms</code>. Aggregate output throughput includes TTFT and therefore falls for long prompts with short outputs.</p>
+        </div>
+      </div>
+      <div class="chart" id="tokens-chart"></div>
+    </article>
+  </section>
+
+  <section class="panel table-panel">
+    <div class="table-title">
+      <h2>Benchmark cells</h2>
+      <p class="note">All token counts below use the API's server-reported usage.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Input target</th>
+            <th>Actual input</th>
+            <th>Output</th>
+            <th>Concurrency</th>
+            <th>Effective prefill</th>
+            <th>Mean TTFT</th>
+            <th>P95 TTFT</th>
+            <th>Decode</th>
+            <th>Output throughput</th>
+            <th>DFlash accepted</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+</main>
+
+<script>
+const report = {"generatedAt":"2026-07-30T07:19:30.570978+00:00","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","maxContext":262144,"cells":15,"failedCells":0,"qualifications":[{"label":"Authenticated API","source":"smoke-test.json","passed":true,"detail":"authentication, identity, and request policy"},{"label":"Native tools + replay","source":"native-tool-smoke.json","passed":true,"detail":"6/6 cases"},{"label":"Concurrent isolation","source":"concurrent-correctness/gate-summary.json","passed":true,"detail":"4/4 pairs"},{"label":"Long-context recall","source":"long-context/gate-summary.json","passed":true,"detail":"1/1 cases \u00b7 32,750 tokens"},{"label":"Hermes serving","source":"hermes/gate-summary.json","passed":true,"detail":"median decode 23.2 tok/s"},{"label":"HumanEval+","source":"evalplus/gate-summary.json","passed":true,"detail":"HumanEval 93.9% \u00b7 HumanEval+ 90.2%"}],"rows":[{"source":"laguna-interactive-i512-o128-c1-fixed-20260729T203457Z-222333.json","date":"20260729-203536","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":512,"targetOutput":128,"actualInput":554.0,"actualOutput":128.0,"contextUsed":682.0,"concurrency":1,"requests":5,"completed":5,"failed":0,"meanTtftMs":434.90580540019437,"p95TtftMs":488.40307720056444,"meanTpotMs":40.410055195274275,"effectivePrefillTps":1273.8390546206133,"decodeTps":24.746316112850653,"outputThroughput":22.99182944400828,"totalTokenThroughput":122.50334125635662,"requestThroughput":0.1796236675313147,"specAcceptanceRate":19.31216931216931,"specAcceptanceLength":2.351851851851852},{"source":"laguna-interactive-i512-o256-c1-fixed-20260729T211849Z-274031.json","date":"20260729-212053","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":512,"targetOutput":256,"actualInput":554.0,"actualOutput":256.0,"contextUsed":810.0,"concurrency":1,"requests":10,"completed":10,"failed":0,"meanTtftMs":443.1875844997194,"p95TtftMs":467.0136047990127,"meanTpotMs":36.52852808392173,"effectivePrefillTps":1250.035017622094,"decodeTps":27.37586353609897,"outputThroughput":26.23434643568889,"totalTokenThroughput":83.00711176917189,"requestThroughput":0.10247791576440973,"specAcceptanceRate":24.118350268977885,"specAcceptanceLength":2.6882845188284517},{"source":"laguna-interactive-i512-o256-c1-fixed-20260729T222206Z-336394.json","date":"20260729-222405","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":512,"targetOutput":256,"actualInput":554.0,"actualOutput":256.0,"contextUsed":810.0,"concurrency":1,"requests":10,"completed":10,"failed":0,"meanTtftMs":486.8843347998336,"p95TtftMs":523.0302793997907,"meanTpotMs":38.8883338980354,"effectivePrefillTps":1137.8472470833526,"decodeTps":25.71465269306688,"outputThroughput":24.606849655288016,"totalTokenThroughput":77.85761023743474,"requestThroughput":0.09612050646596881,"specAcceptanceRate":25.145929339477725,"specAcceptanceLength":2.760215053763441},{"source":"laguna-interactive-i512-o8-c1-fixed-20260729T210424Z-267551.json","date":"20260729-210433","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":512,"targetOutput":8,"actualInput":554.0,"actualOutput":8.0,"contextUsed":562.0,"concurrency":1,"requests":3,"completed":3,"failed":0,"meanTtftMs":394.49446299962193,"p95TtftMs":462.05688530062616,"meanTpotMs":46.32229257142518,"effectivePrefillTps":1404.3289626615897,"decodeTps":21.5878779846244,"outputThroughput":11.128330120562103,"totalTokenThroughput":781.7651909694877,"requestThroughput":1.3910412650702628,"specAcceptanceRate":15.476190476190476,"specAcceptanceLength":2.083333333333333},{"source":"laguna-interactive-i4096-o128-c1-fixed-20260729T203457Z-222333.json","date":"20260729-203619","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":4096,"targetOutput":128,"actualInput":4091.6,"actualOutput":128.0,"contextUsed":4219.6,"concurrency":1,"requests":5,"completed":5,"failed":0,"meanTtftMs":991.3112639998872,"p95TtftMs":1180.7984489991213,"meanTpotMs":39.34353443622481,"effectivePrefillTps":4127.462431416966,"decodeTps":25.417136877241745,"outputThroughput":21.375234071082392,"totalTokenThroughput":704.6479506745255,"requestThroughput":0.1669940161803312,"specAcceptanceRate":20.934065934065934,"specAcceptanceLength":2.4653846153846155},{"source":"laguna-interactive-i4096-o256-c1-fixed-20260729T211849Z-274031.json","date":"20260729-212247","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":4096,"targetOutput":256,"actualInput":4114.8,"actualOutput":256.0,"contextUsed":4370.8,"concurrency":1,"requests":10,"completed":10,"failed":0,"meanTtftMs":1087.2591541001384,"p95TtftMs":1208.443693999834,"meanTpotMs":33.08551997097989,"effectivePrefillTps":3784.562295458972,"decodeTps":30.224702554988536,"outputThroughput":26.878279046257997,"totalTokenThroughput":458.9046174038455,"requestThroughput":0.1049932775244453,"specAcceptanceRate":28.125,"specAcceptanceLength":2.96875},{"source":"laguna-interactive-i4096-o8-c1-fixed-20260729T210424Z-267551.json","date":"20260729-210444","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":4096,"targetOutput":8,"actualInput":4060.6666666666665,"actualOutput":8.0,"contextUsed":4068.6666666666665,"concurrency":1,"requests":3,"completed":3,"failed":0,"meanTtftMs":869.685574666922,"p95TtftMs":1169.6135482005047,"meanTpotMs":41.168837809458466,"effectivePrefillTps":4669.1204096628235,"decodeTps":24.290216902121337,"outputThroughput":6.908222435417383,"totalTokenThroughput":3513.4067936126908,"requestThroughput":0.8635278044271729,"specAcceptanceRate":14.285714285714285,"specAcceptanceLength":2.0},{"source":"laguna-interactive-i16384-o128-c1-fixed-20260729T203457Z-222333.json","date":"20260729-203714","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":16384,"targetOutput":128,"actualInput":16426.0,"actualOutput":128.0,"contextUsed":16554.0,"concurrency":1,"requests":5,"completed":5,"failed":0,"meanTtftMs":3130.217388999881,"p95TtftMs":3849.1531346007832,"meanTpotMs":35.087119077164914,"effectivePrefillTps":5247.558862117299,"decodeTps":28.50048753791277,"outputThroughput":16.871350799200847,"totalTokenThroughput":2181.9401650778973,"requestThroughput":0.13180742811875662,"specAcceptanceRate":26.127819548872182,"specAcceptanceLength":2.8289473684210527},{"source":"laguna-interactive-i16384-o256-c1-fixed-20260729T211849Z-274031.json","date":"20260729-212520","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":16384,"targetOutput":256,"actualInput":16426.0,"actualOutput":256.0,"contextUsed":16682.0,"concurrency":1,"requests":10,"completed":10,"failed":0,"meanTtftMs":3685.903155900087,"p95TtftMs":4956.941550450119,"meanTpotMs":34.253235357255285,"effectivePrefillTps":4456.438301615881,"decodeTps":29.194322509105316,"outputThroughput":20.610323415988113,"totalTokenThroughput":1343.0524032246628,"requestThroughput":0.08050907584370356,"specAcceptanceRate":27.340459993521215,"specAcceptanceLength":2.9138321995464853},{"source":"laguna-interactive-i16384-o8-c1-fixed-20260729T210424Z-267551.json","date":"20260729-210503","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":16384,"targetOutput":8,"actualInput":16426.0,"actualOutput":8.0,"contextUsed":16434.0,"concurrency":1,"requests":3,"completed":3,"failed":0,"meanTtftMs":2656.4978630006713,"p95TtftMs":3833.2376185015164,"meanTpotMs":40.194588619020315,"effectivePrefillTps":6183.3288965818565,"decodeTps":24.878970885319475,"outputThroughput":2.722816231754906,"totalTokenThroughput":5593.345244082515,"requestThroughput":0.34035202896936323,"specAcceptanceRate":15.714285714285714,"specAcceptanceLength":2.1},{"source":"laguna-interactive-i65536-o128-c1-fixed-20260729T203457Z-222333.json","date":"20260729-203945","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":65536,"targetOutput":128,"actualInput":65578.0,"actualOutput":128.0,"contextUsed":65706.0,"concurrency":1,"requests":5,"completed":5,"failed":0,"meanTtftMs":18693.014690999917,"p95TtftMs":24517.816029999813,"meanTpotMs":39.27905775905004,"effectivePrefillTps":3508.155376969435,"decodeTps":25.458859174634764,"outputThroughput":5.404469509951257,"totalTokenThroughput":2774.2662001629474,"requestThroughput":0.042222418046494195,"specAcceptanceRate":23.214285714285715,"specAcceptanceLength":2.625},{"source":"laguna-interactive-i65536-o256-c1-fixed-20260729T211849Z-274031.json","date":"20260729-213126","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":65536,"targetOutput":256,"actualInput":65569.0,"actualOutput":256.0,"contextUsed":65825.0,"concurrency":1,"requests":10,"completed":10,"failed":0,"meanTtftMs":22687.96555919962,"p95TtftMs":25330.694388298707,"meanTpotMs":33.84033058862877,"effectivePrefillTps":2890.0343589164513,"decodeTps":29.550538739004697,"outputThroughput":8.1741999074554,"totalTokenThroughput":2101.8230816728583,"requestThroughput":0.031930468388497654,"specAcceptanceRate":29.24847664184157,"specAcceptanceLength":3.0473933649289098},{"source":"laguna-interactive-i65536-o8-c1-fixed-20260729T210424Z-267551.json","date":"20260729-210617","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":65536,"targetOutput":8,"actualInput":65578.0,"actualOutput":8.0,"contextUsed":65586.0,"concurrency":1,"requests":3,"completed":3,"failed":0,"meanTtftMs":15525.41097500034,"p95TtftMs":25143.567705801248,"meanTpotMs":29.62263861895952,"effectivePrefillTps":4223.913950206948,"decodeTps":33.75796507742444,"outputThroughput":0.5083773081284607,"totalTokenThroughput":4167.804266364154,"requestThroughput":0.06354716351605759,"specAcceptanceRate":25.71428571428571,"specAcceptanceLength":2.8},{"source":"laguna-interactive-i131072-o256-c1-fixed-20260729T211849Z-274031.json","date":"20260729-214424","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":131072,"targetOutput":256,"actualInput":131096.7,"actualOutput":256.0,"contextUsed":131352.7,"concurrency":1,"requests":10,"completed":10,"failed":0,"meanTtftMs":59220.03815260032,"p95TtftMs":67216.45746739996,"meanTpotMs":30.92596201960702,"effectivePrefillTps":2213.721978060624,"decodeTps":32.33529160276409,"outputThroughput":3.814750039824948,"totalTokenThroughput":1957.3348342035722,"requestThroughput":0.014901367343066203,"specAcceptanceRate":36.86189157103284,"specAcceptanceLength":3.580332409972299},{"source":"laguna-interactive-i131072-o8-c1-fixed-20260729T210424Z-267551.json","date":"20260729-210949","model":"poolside/Laguna-S-2.1-NVFP4","profile":"interactive","targetInput":131072,"targetOutput":8,"actualInput":131056.33333333333,"actualOutput":8.0,"contextUsed":131064.33333333333,"concurrency":1,"requests":3,"completed":3,"failed":0,"meanTtftMs":45321.11366399962,"p95TtftMs":67708.4673288995,"meanTpotMs":30.922423666630667,"effectivePrefillTps":2891.7279991165938,"decodeTps":32.338991625650955,"outputThroughput":0.1756761704035103,"totalTokenThroughput":2878.110019561143,"requestThroughput":0.021959521300438788,"specAcceptanceRate":15.384615384615385,"specAcceptanceLength":2.0769230769230766}]};
+const rows = report.rows;
+const qualifications = report.qualifications || [];
+const colors = ["#43d6c5", "#57a8ff", "#b88cff", "#ffae57", "#ff6b73", "#80d980"];
+
+const finite = value => Number.isFinite(value);
+const compact = value => {
+  if (!finite(value)) return "—";
+  if (Math.abs(value) >= 1000000) return `${(value / 1000000).toFixed(value >= 10000000 ? 0 : 1)}M`;
+  if (Math.abs(value) >= 1000) return `${(value / 1000).toFixed(value >= 10000 ? 0 : 1)}K`;
+  return Math.round(value).toString();
+};
+const number = (value, digits = 1) =>
+  finite(value) ? value.toLocaleString(undefined, {maximumFractionDigits: digits}) : "—";
+const escapeHtml = value => String(value)
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;")
+  .replaceAll("'", "&#039;");
+const maxOf = key => Math.max(...rows.map(row => row[key]).filter(finite), 0);
+const bestRow = key => rows.filter(row => finite(row[key])).sort((a, b) => b[key] - a[key])[0];
+
+document.getElementById("subtitle").textContent =
+  `${report.model} · ${report.profile} profile · ${report.cells} test cells`;
+document.getElementById("timestamp").textContent =
+  `Generated ${new Date(report.generatedAt).toLocaleString()}`;
+
+const promptMin = Math.min(...rows.map(row => row.targetInput).filter(finite));
+const promptMax = Math.max(...rows.map(row => row.targetInput).filter(finite));
+const peakPrefill = bestRow("effectivePrefillTps");
+const peakDecode = bestRow("decodeTps");
+const peakOutput = bestRow("outputThroughput");
+
+const cards = [
+  ["Prompt range", `${compact(promptMin)} → ${compact(promptMax)}`, "synthetic input target"],
+  ["Peak prefill", `${number(peakPrefill?.effectivePrefillTps)} tok/s`, peakPrefill ? `${compact(peakPrefill.targetInput)} input tokens` : ""],
+  ["Peak decode", `${number(peakDecode?.decodeTps)} tok/s`, peakDecode ? `${compact(peakDecode.targetInput)} input tokens` : ""],
+  ["Peak output throughput", `${number(peakOutput?.outputThroughput)} tok/s`, peakOutput ? `${compact(peakOutput.targetInput)} input tokens` : ""],
+  ["Run health", report.failedCells === 0 ? "All passed" : `${report.failedCells} failed`, `${rows.reduce((sum, row) => sum + (row.completed || 0), 0)} requests completed`],
+];
+document.getElementById("summary").innerHTML = cards.map(([label, value, detail]) => `
+  <article class="metric">
+    <div class="metric-label">${label}</div>
+    <div class="metric-value">${value}</div>
+    <div class="metric-detail">${detail}</div>
+  </article>
+`).join("");
+
+if (qualifications.length) {
+  document.getElementById("qualification-grid").innerHTML = qualifications.map(item => `
+    <article class="qualification">
+      <div class="qualification-name">${escapeHtml(item.label)}</div>
+      <div class="qualification-detail">${escapeHtml(item.detail)}</div>
+      <div class="qualification-status ${item.passed ? "ok" : "fail"}">${item.passed ? "PASS" : "FAIL"}</div>
+    </article>
+  `).join("");
+} else {
+  document.getElementById("qualification-panel").hidden = true;
+}
+
+function lineChart(elementId, series, yUnit) {
+  const host = document.getElementById(elementId);
+  const activeSeries = series.filter(item => item.values.some(point => finite(point.value)));
+  const allPoints = activeSeries.flatMap(item => item.values).filter(point => finite(point.x) && finite(point.value));
+  if (!allPoints.length) {
+    host.textContent = "No data available.";
+    return;
+  }
+
+  const width = 920, height = 390;
+  const margin = {top: 22, right: 26, bottom: 70, left: 72};
+  const plotW = width - margin.left - margin.right;
+  const plotH = height - margin.top - margin.bottom;
+  const xs = [...new Set(allPoints.map(point => point.x))].sort((a, b) => a - b);
+  const xMin = Math.log2(Math.max(1, Math.min(...xs)));
+  const xMax = Math.log2(Math.max(2, Math.max(...xs)));
+  const yMaxRaw = Math.max(...allPoints.map(point => point.value), 1);
+  const yMax = yMaxRaw * 1.12;
+  const xPos = value => margin.left + ((Math.log2(Math.max(1, value)) - xMin) / Math.max(.001, xMax - xMin)) * plotW;
+  const yPos = value => margin.top + plotH - (value / yMax) * plotH;
+
+  const grid = [];
+  for (let step = 0; step <= 5; step++) {
+    const value = yMax * step / 5;
+    const y = yPos(value);
+    grid.push(`<line class="grid-line" x1="${margin.left}" x2="${width - margin.right}" y1="${y}" y2="${y}"/>`);
+    grid.push(`<text class="axis-label" x="${margin.left - 10}" y="${y + 4}" text-anchor="end">${number(value, value < 10 ? 1 : 0)}</text>`);
+  }
+  const xLabels = xs.map(value => `
+    <line class="grid-line" x1="${xPos(value)}" x2="${xPos(value)}" y1="${margin.top}" y2="${margin.top + plotH}" opacity=".24"/>
+    <text class="axis-label" x="${xPos(value)}" y="${margin.top + plotH + 25}" text-anchor="middle">${compact(value)}</text>
+  `).join("");
+
+  const paths = activeSeries.map((item, index) => {
+    const points = item.values.filter(point => finite(point.x) && finite(point.value)).sort((a, b) => a.x - b.x);
+    const d = points.map((point, pointIndex) => `${pointIndex ? "L" : "M"} ${xPos(point.x)} ${yPos(point.value)}`).join(" ");
+    const circles = points.map(point => `
+      <circle class="point" cx="${xPos(point.x)}" cy="${yPos(point.value)}" r="5" fill="${item.color || colors[index % colors.length]}">
+        <title>${item.name}: ${number(point.value, 2)} ${yUnit} · ${number(point.x, 0)} input tokens</title>
+      </circle>
+    `).join("");
+    return `<path d="${d}" fill="none" stroke="${item.color || colors[index % colors.length]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" ${item.dashed ? 'stroke-dasharray="8 7"' : ""}/>${circles}`;
+  }).join("");
+
+  const legend = activeSeries.map((item, index) => `
+    <span><i class="swatch" style="background:${item.color || colors[index % colors.length]}"></i>${item.name}</span>
+  `).join("");
+
+  host.innerHTML = `
+    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${yUnit} by prompt size">
+      ${grid.join("")}
+      ${xLabels}
+      ${paths}
+      <text class="axis-label" x="${margin.left + plotW / 2}" y="${height - 9}" text-anchor="middle">Input tokens · logarithmic scale</text>
+      <text class="axis-label" transform="translate(16 ${margin.top + plotH / 2}) rotate(-90)" text-anchor="middle">${yUnit}</text>
+    </svg>
+    <div class="legend">${legend}</div>
+  `;
+}
+
+const concurrencies = [...new Set(rows.map(row => row.concurrency))].sort((a, b) => a - b);
+const prefillSeries = concurrencies.map((concurrency, index) => ({
+  name: `Effective prefill · c${concurrency}`,
+  color: colors[index % colors.length],
+  values: rows.filter(row => row.concurrency === concurrency).map(row => ({x: row.targetInput, value: row.effectivePrefillTps})),
+}));
+lineChart("prefill-chart", prefillSeries, "prompt tokens/s");
+
+const tokenSeries = [];
+concurrencies.forEach((concurrency, index) => {
+  const matching = rows.filter(row => row.concurrency === concurrency);
+  tokenSeries.push({
+    name: `Steady decode · c${concurrency}`,
+    color: colors[(index * 2 + 2) % colors.length],
+    values: matching.map(row => ({x: row.targetInput, value: row.decodeTps})),
+  });
+  tokenSeries.push({
+    name: `Aggregate output · c${concurrency}`,
+    color: colors[(index * 2 + 3) % colors.length],
+    dashed: true,
+    values: matching.map(row => ({x: row.targetInput, value: row.outputThroughput})),
+  });
+});
+lineChart("tokens-chart", tokenSeries, "tokens/s");
+
+document.getElementById("results-body").innerHTML = rows.map(row => {
+  const passed = row.failed === 0 && row.completed > 0;
+  return `
+    <tr>
+      <td>${number(row.targetInput, 0)}</td>
+      <td>${number(row.actualInput, 0)}</td>
+      <td>${number(row.actualOutput, 0)}</td>
+      <td>${number(row.concurrency, 0)}</td>
+      <td>${number(row.effectivePrefillTps)} tok/s</td>
+      <td>${number(row.meanTtftMs)} ms</td>
+      <td>${number(row.p95TtftMs)} ms</td>
+      <td>${number(row.decodeTps)} tok/s</td>
+      <td>${number(row.outputThroughput)} tok/s</td>
+      <td>${number(row.specAcceptanceRate)}%</td>
+      <td class="${passed ? "ok" : "fail"}">${passed ? "PASS" : "FAIL"}</td>
+    </tr>
+  `;
+}).join("");
+
+document.getElementById("footer").textContent =
+  `Context limit: ${report.maxContext.toLocaleString()} tokens · Source files: ${rows.map(row => row.source).join(", ")}`;
+</script>
+</body>
+</html>
