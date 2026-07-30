@@ -13,9 +13,6 @@ without relying on shell history or memory.
 | --- | --- | --- |
 | Laguna S 2.1 | Local container build, vLLM serving, tool calling, and capability/performance benchmarks | [Overview](models/lagunalab2.1/README.md) · [Results](models/lagunalab2.1/results/README.md) · [Benchmark plan](models/lagunalab2.1/BENCHMARK_PLAN.md) · [Runbook](models/lagunalab2.1/laguna-s21-runbook.md) · [Activity log](models/lagunalab2.1/laguna-s21-install-log.md) |
 
-The first experiment’s [short write-up](X_ARTICLE.md) is also available as a
-draft for X.
-
 ## Repository layout
 
 ```text

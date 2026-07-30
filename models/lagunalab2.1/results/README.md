@@ -8,7 +8,6 @@ speculative tokens, the interactive vLLM profile, and thinking disabled.
 - [Dashboard image](dashboard.png)
 - [OpenAI-compatible context chart](context-benchmark.png)
 - [Context benchmark CSV](context-benchmark.csv)
-- [Context benchmark post text](context-benchmark-xpost.txt)
 
 ![Final serving and qualification dashboard](dashboard.png)
 
