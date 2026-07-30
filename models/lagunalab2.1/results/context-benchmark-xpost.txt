@@ -1,14 +1,6 @@
-poolside/Laguna-S-2.1-NVFP4 OpenAI Compat Benchmark Results
-Hardware: NVIDIA DGX Spark
+I ran Poolside Laguna S 2.1 NVFP4 on my DGX Spark: 3,130 tok/s peak
+prefill at 16K; at 128K, 1,920 tok/s prefill and 23.2 tok/s generation.
 
-0.5k pp 338 tg 42 t/s
-1k pp 1412 tg 24 t/s
-2k pp 2240 tg 22 t/s
-4k pp 2905 tg 20 t/s
-8k pp 3020 tg 20 t/s
-16k pp 3130 tg 23 t/s
-32k pp 2979 tg 23 t/s
-64k pp 2512 tg 18 t/s
-128k pp 1920 tg 23 t/s
-
-Total generated tokens: 1152
+Recipe: https://github.com/Blackwellboy/laguna-s21-lab
+Benchmark: https://github.com/ivanfioravanti/llm_context_benchmarks
+Notes: https://github.com/MovieMaker93/dgx-spark-field-notes
