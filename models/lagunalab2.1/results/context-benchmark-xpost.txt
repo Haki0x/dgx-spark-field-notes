@@ -5,6 +5,15 @@ Recipe: https://github.com/Blackwellboy/laguna-s21-lab
 Benchmark: https://github.com/ivanfioravanti/llm_context_benchmarks
 Notes: https://github.com/MovieMaker93/dgx-spark-field-notes
 
+Huge shout-out to Blackwellboy. His Laguna S 2.1 serving recipe resolved the
+erratic behavior I was seeing, especially during tool calling. In this run, my
+native-tool suite passed 6/6 (100%), including tool-result replay, and the
+serving profile is working reliably for me.
+
+I also used Model Serving Minefield to trace serving-path problems from symptom
+to check and fix:
+https://github.com/Blackwellboy/model-serving-minefield
+
 Full sweep:
 
 0.5k pp 338 tg 42 t/s

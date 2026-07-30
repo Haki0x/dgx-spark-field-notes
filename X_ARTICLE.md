@@ -24,6 +24,13 @@ eight-request isolation wave, and finished the Hermes serving gate with a
 23.21 tok/s overall single-stream median. On all 164 EvalPlus tasks it reached
 93.9% HumanEval pass@1 and 90.2% HumanEval+ pass@1.
 
+Huge shout-out to Blackwellboy. His Laguna S 2.1 serving recipe resolved the
+erratic behavior I had been seeing, especially during tool calling. In this
+run, my native-tool suite passed 6/6 (100%), including tool-result replay. I
+also used his
+[Model Serving Minefield](https://github.com/Blackwellboy/model-serving-minefield)
+to move from serving symptoms to targeted checks and fixes.
+
 ## Final dashboard
 
 [![Laguna S 2.1 final serving and qualification dashboard](models/lagunalab2.1/results/dashboard.png)](models/lagunalab2.1/results/dashboard.html)
@@ -39,6 +46,8 @@ as separate signals.
 
 - [Blackwellboy/laguna-s21-lab](https://github.com/Blackwellboy/laguna-s21-lab):
   primary container and DGX Spark serving reference.
+- [Blackwellboy/model-serving-minefield](https://github.com/Blackwellboy/model-serving-minefield):
+  symptom-first reference for diagnosing model-serving and measurement traps.
 - [ivanfioravanti/llm_context_benchmarks](https://github.com/ivanfioravanti/llm_context_benchmarks):
   OpenAI-compatible context benchmark and chart generation.
 - [antirez/ds4](https://github.com/antirez/ds4):
