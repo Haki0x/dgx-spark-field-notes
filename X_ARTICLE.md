@@ -24,6 +24,28 @@ eight-request isolation wave, and finished the Hermes serving gate with a
 23.21 tok/s overall single-stream median. On all 164 EvalPlus tasks it reached
 93.9% HumanEval pass@1 and 90.2% HumanEval+ pass@1.
 
+## Final dashboard
+
+[![Laguna S 2.1 final serving and qualification dashboard](models/lagunalab2.1/results/dashboard.png)](models/lagunalab2.1/results/dashboard.html)
+
+The dashboard keeps serving performance and correctness qualification visible
+as separate signals.
+
+## OpenAI-compatible context benchmark
+
+![Laguna S 2.1 cold-prefill and generation performance from 0.5K through 128K](models/lagunalab2.1/results/context-benchmark.png)
+
+## Reference repositories
+
+- [Blackwellboy/laguna-s21-lab](https://github.com/Blackwellboy/laguna-s21-lab):
+  primary container and DGX Spark serving reference.
+- [ivanfioravanti/llm_context_benchmarks](https://github.com/ivanfioravanti/llm_context_benchmarks):
+  OpenAI-compatible context benchmark and chart generation.
+- [antirez/ds4](https://github.com/antirez/ds4):
+  inspiration for long-context, concurrency, and multi-turn tool tests.
+- [evalplus/evalplus](https://github.com/evalplus/evalplus):
+  HumanEval and HumanEval+ executable-code evaluation.
+
 The scripts, pinned references, methodology, chart, and final dashboard are in
 [dgx-spark-field-notes](https://github.com/MovieMaker93/dgx-spark-field-notes).
 The numbers describe one machine and one serving profile, but the setup is

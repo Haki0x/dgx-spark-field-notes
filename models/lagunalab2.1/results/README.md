@@ -5,9 +5,12 @@ used Poolside Laguna S 2.1 NVFP4 with the DFlash draft model enabled, seven
 speculative tokens, the interactive vLLM profile, and thinking disabled.
 
 - [Final serving dashboard](dashboard.html)
+- [Dashboard image](dashboard.png)
 - [OpenAI-compatible context chart](context-benchmark.png)
 - [Context benchmark CSV](context-benchmark.csv)
 - [Context benchmark post text](context-benchmark-xpost.txt)
+
+![Final serving and qualification dashboard](dashboard.png)
 
 ![Cold-prefill and generation benchmark across context sizes](context-benchmark.png)
 
