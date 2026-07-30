@@ -4,10 +4,21 @@
 from __future__ import annotations
 
 import json
+import os
 import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
+
+
+DEFAULT_API_KEY_FILE = Path(
+    os.environ.get(
+        "LAGUNA_API_KEY_FILE",
+        Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+        / "laguna-s21"
+        / "vllm_api_key",
+    )
+)
 
 
 class BenchmarkHTTPError(RuntimeError):

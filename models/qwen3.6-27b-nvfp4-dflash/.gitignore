@@ -1,0 +1,11 @@
+# Credentials live outside the repository; generated evidence stays ignored.
+deploy/bench-results/*
+!deploy/bench-results/.gitkeep
+deploy/.env
+deploy/compose.override.yaml
+deploy/*.local
+.cache/
+.vllm.log
+.vllm.pid
+**/__pycache__/
+*.pyc

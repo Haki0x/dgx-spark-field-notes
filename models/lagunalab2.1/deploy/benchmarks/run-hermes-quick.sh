@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DEPLOY_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 ROOT_DIR="$(cd -- "$DEPLOY_DIR/.." && pwd)"
-KEY_FILE="$DEPLOY_DIR/secrets/vllm_api_key"
+KEY_FILE="${LAGUNA_API_KEY_FILE:-${XDG_CONFIG_HOME:-${HOME}/.config}/laguna-s21/vllm_api_key}"
 OUT_DIR="$DEPLOY_DIR/bench-results/hermes"
 PROFILE="local_interactive_thinking_off"
 

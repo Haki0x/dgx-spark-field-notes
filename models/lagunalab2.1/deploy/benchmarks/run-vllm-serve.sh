@@ -13,6 +13,11 @@ MAX_CONTEXT="${LAGUNA_MAX_CONTEXT:-262144}"
 CONTEXT_MARGIN="${LAGUNA_CONTEXT_MARGIN:-64}"
 MAX_ACTIVE_SEQS="${LAGUNA_MAX_ACTIVE_SEQS:-8}"
 KV_TOKEN_BUDGET="${LAGUNA_KV_TOKEN_BUDGET:-327000}"
+BENCH_PORT="${LAGUNA_BENCH_PORT:-8000}"
+LABEL_PREFIX="${LAGUNA_BENCH_LABEL_PREFIX:-laguna}"
+DFLASH_K="${LAGUNA_BENCH_DFLASH_K:-7}"
+QUALIFICATION_DIR="${LAGUNA_QUALIFICATION_DIR:-$DEPLOY_DIR/bench-results}"
+REQUIRE_API_KEY="${LAGUNA_BENCH_REQUIRE_API_KEY:-1}"
 
 input_lens_csv="4096"
 output_len="256"
@@ -210,9 +215,13 @@ running="$(docker inspect --format '{{.State.Running}}' "$CONTAINER" 2>/dev/null
   exit 69
 }
 
-docker exec "$CONTAINER" sh -lc \
-  'command -v vllm >/dev/null && test -s /run/secrets/vllm_api_key' || {
-  echo "The vLLM CLI or API-key secret is unavailable in '$CONTAINER'." >&2
+docker exec -e BENCH_REQUIRE_API_KEY="$REQUIRE_API_KEY" \
+  "$CONTAINER" sh -lc \
+  'command -v vllm >/dev/null
+   if [ "$BENCH_REQUIRE_API_KEY" = "1" ]; then
+     test -s /run/secrets/vllm_api_key
+   fi' || {
+  echo "The vLLM CLI or required API-key secret is unavailable in '$CONTAINER'." >&2
   exit 69
 }
 
@@ -242,7 +251,7 @@ for input_len in "${input_lens[@]}"; do
 
     eos_label="fixed"
     [[ "$ignore_eos" == "1" ]] || eos_label="natural"
-    result_file="laguna-${PROFILE_LABEL}-i${input_len}-o${output_len}-c${concurrency}-${eos_label}-${run_id}.json"
+    result_file="${LABEL_PREFIX}-${PROFILE_LABEL}-i${input_len}-o${output_len}-c${concurrency}-${eos_label}-${run_id}.json"
     log_file="${result_file%.json}.log"
 
     echo
@@ -268,10 +277,18 @@ for input_len in "${input_lens[@]}"; do
       -e BENCH_MODEL="$MODEL" \
       -e BENCH_TOKENIZER_PATH="$TOKENIZER_PATH" \
       -e BENCH_PROFILE="$PROFILE_LABEL" \
+      -e BENCH_PORT="$BENCH_PORT" \
+      -e LABEL_PREFIX="$LABEL_PREFIX" \
+      -e DFLASH_K="$DFLASH_K" \
+      -e BENCH_REQUIRE_API_KEY="$REQUIRE_API_KEY" \
       "$CONTAINER" sh -lc '
         set -eu
         mkdir -p "$BENCH_RESULT_DIR"
-        export OPENAI_API_KEY="$(cat /run/secrets/vllm_api_key)"
+        if [ "$BENCH_REQUIRE_API_KEY" = "1" ]; then
+          export OPENAI_API_KEY="$(cat /run/secrets/vllm_api_key)"
+        else
+          export OPENAI_API_KEY="EMPTY"
+        fi
 
         set --
         if [ "$BENCH_IGNORE_EOS" = "1" ]; then
@@ -280,7 +297,7 @@ for input_len in "${input_lens[@]}"; do
 
         vllm bench serve \
           --backend openai-chat \
-          --base-url http://127.0.0.1:8000 \
+          --base-url "http://127.0.0.1:$BENCH_PORT" \
           --endpoint /v1/chat/completions \
           --model "$BENCH_MODEL" \
           --tokenizer "$BENCH_TOKENIZER_PATH" \
@@ -295,8 +312,8 @@ for input_len in "${input_lens[@]}"; do
           --disable-tqdm \
           --percentile-metrics ttft,tpot,itl,e2el \
           --metric-percentiles 50,90,95,99 \
-          --label laguna-"$BENCH_PROFILE" \
-          --metadata profile="$BENCH_PROFILE" dflash_k=7 \
+          --label "$LABEL_PREFIX-$BENCH_PROFILE" \
+          --metadata profile="$BENCH_PROFILE" dflash_k="$DFLASH_K" \
           --save-result \
           --save-detailed \
           --result-dir "$BENCH_RESULT_DIR" \
@@ -342,6 +359,6 @@ done
 dashboard_file="$RESULT_DIR/dashboard-$run_id.html"
 python3 "$SCRIPT_DIR/generate-vllm-dashboard.py" \
   --output "$dashboard_file" \
-  --qualification-dir "$DEPLOY_DIR/bench-results" \
+  --qualification-dir "$QUALIFICATION_DIR" \
   "${result_files[@]}"
 echo "Dashboard: $dashboard_file"

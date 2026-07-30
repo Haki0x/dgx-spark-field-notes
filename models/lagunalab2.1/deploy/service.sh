@@ -8,6 +8,7 @@ ACTION="${1:-status}"
 export MODEL_ROOT="${MODEL_ROOT:-${HOME}/models/hf}"
 export FLASHINFER_CACHE_ROOT="${FLASHINFER_CACHE_ROOT:-${HOME}/models/flashinfer-cache}"
 export SERVE_PROFILE="${SERVE_PROFILE:-interactive}"
+export LAGUNA_API_KEY_FILE="${LAGUNA_API_KEY_FILE:-${XDG_CONFIG_HOME:-${HOME}/.config}/laguna-s21/vllm_api_key}"
 export BIND_IP="127.0.0.1"
 
 BENCH_GATE="$SCRIPT_DIR/bench-results/READY_FOR_TAILNET"
@@ -30,8 +31,9 @@ require_inputs() {
     echo "Pinned DFlash draft is missing; run ./download-models.sh." >&2
     exit 1
   }
-  [[ -s "$SCRIPT_DIR/secrets/vllm_api_key" ]] || {
-    echo "API key is missing; run ./generate-api-key.sh." >&2
+  [[ -s "$LAGUNA_API_KEY_FILE" ]] || {
+    echo "API key is missing at $LAGUNA_API_KEY_FILE." >&2
+    echo "Run ./generate-api-key.sh." >&2
     exit 1
   }
   mkdir -p "$FLASHINFER_CACHE_ROOT"

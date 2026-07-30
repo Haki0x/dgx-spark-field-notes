@@ -13,16 +13,15 @@ Captured at the clean `--no-cache` build of 2026-07-24 (build log retained).
 | Target model | poolside/Laguna-S-2.1-NVFP4@07614121b31898586430f189d27a25a0be310843 |
 | Draft model | poolside/Laguna-S-2.1-DFlash-NVFP4@723794750422b3efbf3a7b3af76dffb4ba035943 |
 | CUTE_DSL_ARCH | sm_121a |
-| Default profile | production (K=7, max-num-seqs=32, KV pin 12 GiB, prefix+chunked, batched 8192) |
-| Alternate profile | interactive (K=7, max-num-seqs=8) |
+| Entrypoint default | production (K=7, max-num-seqs=32, KV pin 12 GiB, prefix+chunked, batched 8192) |
+| Compose default | interactive (K=7, max-num-seqs=8) |
 | VLLM_USE_DEEP_GEMM | 0 (measured inert on NVFP4 compressed-tensors path, 2026-07-23) |
 
 Install note: the FlashInfer trio installs with stock pip (`--no-deps`, exact
 `==` pins, nightly + cu130 extra indexes). The build fails closed on any
 FlashInfer install/pin mismatch (in-Dockerfile version assert).
 
-Parity smoke (container vs bare-venv reference, same box/protocol/network path):
-**PENDING**: the 67 GiB weights cannot co-reside with the serving reference on
-one 121 GiB GB10 (container correctly failed closed: "Free memory 22.75 GiB <
-required"). Parity needs a brief reference-service window; not yet run. No
-performance claim is made for this image until that parity PASSES.
+Container-to-bare-environment parity remains unmeasured because both lanes
+cannot coexist in the available unified memory. Published results measure this
+exact container directly and make no claim of parity with a separate
+bare-environment reference.

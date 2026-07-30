@@ -1,43 +1,86 @@
-# Laguna S 2.1 DGX Spark configuration
+# Laguna S 2.1 on NVIDIA DGX Spark
 
-This is the active, operator-owned configuration for serving Laguna S 2.1 on
-the DGX Spark.
+This directory turns `poolside/Laguna-S-2.1-NVFP4` and its matching DFlash
+draft into a reproducible, authenticated OpenAI-compatible service on one
+NVIDIA DGX Spark.
 
-It is derived from upstream repository commit
-`4507826d7bc403684bb9da0850a49ebfc7f4d966`:
+The recipe keeps the high-performance GB10 configuration from
+[Blackwellboy/laguna-s21-lab](https://github.com/Blackwellboy/laguna-s21-lab/tree/4507826d7bc403684bb9da0850a49ebfc7f4d966/container)
+while adding immutable model/runtime pins, a loopback-first deployment, strict
+request validation, a hard thinking-off lane, external credential storage,
+and a benchmark gate before private-network exposure.
 
-<https://github.com/Blackwellboy/laguna-s21-lab/tree/main/container>
+## Quick start
 
-A clean upstream reference clone can be kept separately for comparison. All
-local configuration changes, deployment scripts, benchmark adaptations, and
-ignored secrets live under this directory.
+```bash
+cd models/lagunalab2.1/deploy
+./bootstrap-user-tools.sh
+./download-models.sh
+./generate-api-key.sh
+./service.sh install
+./smoke-test.sh
+```
+
+Start with the complete
+[DGX Spark deployment guide](deploy/README.md). It includes:
+
+- hardware, software, storage, and network prerequisites;
+- model download and integrity checks;
+- build, startup, health, and API examples;
+- the required and optional benchmark commands;
+- Tailscale-only publication;
+- symptom-based troubleshooting with the
+  [Model Serving Minefield doctor](https://github.com/Blackwellboy/model-serving-minefield).
+
+## Pinned serving contract
+
+| Component | Pin or policy |
+| --- | --- |
+| Target | `poolside/Laguna-S-2.1-NVFP4` |
+| Target revision | `07614121b31898586430f189d27a25a0be310843` |
+| Draft | `poolside/Laguna-S-2.1-DFlash-NVFP4` |
+| Draft revision | `723794750422b3efbf3a7b3af76dffb4ba035943` |
+| Runtime pins | [`container/VERSIONS.md`](container/VERSIONS.md) |
+| API | OpenAI-compatible `/v1`, Bearer-authenticated |
+| Default network | `127.0.0.1:8000` |
+| Remote network | Spark Tailscale IPv4 only, after the benchmark gate |
+| Serving profile | `interactive`: K=7, 8 sequences, 262,144 context |
+| Reasoning policy | Thinking disabled; re-enable requests return HTTP 400 |
+
+The checkpoint’s `compressed-tensors` configuration quantizes routed-expert
+MLP weights and activations through the NVFP4 path while other components
+remain in higher precision. The runtime must report the
+`FLASHINFER_CUTLASS` NVFP4 MoE backend; a checkpoint label alone does not prove
+that the intended kernel path was selected.
+
+## What is tested
+
+The required release gate checks authentication and model identity, strict
+request fields, thinking policy, native tool calls, tool-result replay,
+mixed-length concurrent isolation, generated 32K semantic recall, the
+same-host Hermes serving protocol, and all 164 HumanEval+ tasks in a restricted
+container.
+
+Optional runners add configurable vLLM serving load, cold-prefill context
+throughput, and semantic recall out to the configured context limit. See the
+[benchmark plan](BENCHMARK_PLAN.md) and
+[curated result snapshot](results/README.md).
+
+“Hermes” is the upstream author’s name for the performance protocol. This
+service uses the Poolside Laguna chat template and native `poolside_v1`
+reasoning/tool parsers; it does not serve a Nous-Hermes model.
 
 ## Layout
 
-- `container/`: pinned, locally hardened version of the upstream container
-  recipe.
-- `deploy/`: download, secret, Compose, lifecycle, smoke-test, and client
-  configuration.
-- `bench/`: authenticated local copy of the upstream Hermes benchmark and the
-  pinned arm64 EvalPlus evaluator image.
+| Path | Purpose |
+| --- | --- |
+| [`container/`](container/) | Pinned image, strict middleware, chat template, and launch profiles |
+| [`deploy/`](deploy/) | Setup, lifecycle, credential generation, diagnostics, and benchmark runners |
+| [`bench/`](bench/) | Authenticated Hermes harness and arm64 EvalPlus evaluator |
+| [`results/`](results/) | Curated charts, dashboard, CSV, and compact public summary |
+| [`BENCHMARK_PLAN.md`](BENCHMARK_PLAN.md) | Gate definitions, thresholds, and methodology |
+| [`laguna-s21-install-log.md`](laguna-s21-install-log.md) | Auditable build and qualification record |
 
-The deployment benchmark layer also includes independent long-context recall,
-concurrent-isolation, and multi-turn tool replay checks inspired by the
-MIT-licensed
-[DS4 test suite](https://github.com/antirez/ds4/tree/54b36ed9ba42da31b24f2d1a5feb075c2475dbb1/tests),
-pinned for reference at commit
-`54b36ed9ba42da31b24f2d1a5feb075c2475dbb1`.
-
-The optional context-throughput sweep uses the OpenAI-compatible runner from
-[llm_context_benchmarks](https://github.com/ivanfioravanti/llm_context_benchmarks)
-at a pinned revision. See the curated [results snapshot](results/README.md).
-
-“Hermes” is only the upstream author's name for the recipe and benchmark
-protocol. This deployment does not use a Nous-Hermes model or a Hermes chat
-template. It serves Poolside Laguna with the native `poolside_v1` parsers and
-Laguna chat template.
-
-Secrets and generated benchmark results must not be committed. Compact gate
-summaries are validated before they are consumed and exclude hostnames, private
-addresses, usernames, absolute operator paths, credentials, and environment
-dumps.
+Credentials, weights, caches, raw responses, generated programs, and local
+runtime evidence are not repository artifacts. The API key defaults to
+`${XDG_CONFIG_HOME:-$HOME/.config}/laguna-s21/vllm_api_key`, outside the clone.

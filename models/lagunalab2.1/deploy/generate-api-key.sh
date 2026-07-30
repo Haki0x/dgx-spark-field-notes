@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-KEY_FILE="$SCRIPT_DIR/secrets/vllm_api_key"
+KEY_FILE="${LAGUNA_API_KEY_FILE:-${XDG_CONFIG_HOME:-${HOME}/.config}/laguna-s21/vllm_api_key}"
 
 if [[ -s "$KEY_FILE" ]]; then
   echo "API key already exists at $KEY_FILE; leaving it unchanged."
@@ -10,6 +9,7 @@ if [[ -s "$KEY_FILE" ]]; then
 fi
 
 umask 077
+mkdir -p -- "$(dirname -- "$KEY_FILE")"
 openssl rand -hex -out "$KEY_FILE" 32
 chmod 600 "$KEY_FILE"
 echo "Generated API key at $KEY_FILE (contents intentionally not printed)."

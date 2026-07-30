@@ -1,126 +1,143 @@
 # Laguna S 2.1 DGX Spark runbook
 
-Status: pinned service is running and healthy on `127.0.0.1:8000`; strict
-thinking-off, request-validation, template-history, authentication, model,
-chat, and native-tool smoke checks pass. The full pre-exposure benchmark gate
-and tailnet publication remain pending.
+Qualification status: the pinned interactive deployment completed its full
+installation gate on 2026-07-30. Authentication, strict thinking-off policy,
+native tools, concurrent isolation, long-context recall, Hermes serving, and
+HumanEval+ passed. The current container state may vary; use the checks below
+rather than assuming the service is running.
 
-This runbook will contain the final reproducible build, start, stop, health
-check, remote-client, upgrade, and rollback procedures after the deployment
-files and live endpoint have been verified.
+New installations should follow the complete
+[DGX Spark getting-started guide](deploy/README.md). This page is the compact
+day-two operations reference.
 
-## Intended service contract
+## Service contract
 
-- Model: `poolside/Laguna-S-2.1-NVFP4`
-- Target revision: `07614121b31898586430f189d27a25a0be310843`
-- Draft: `poolside/Laguna-S-2.1-DFlash-NVFP4`
-- Draft revision: `723794750422b3efbf3a7b3af76dffb4ba035943`
-- Runtime: pinned vLLM/FlashInfer container from the audited recipe
-- Reasoning policy: dedicated thinking-off lane; caller re-enable attempts are
-  rejected
-- API shape: OpenAI-compatible `/v1`
-- Network exposure: Spark Tailscale IPv4 only
-- Authentication: Bearer API key
+| Item | Value |
+| --- | --- |
+| Model | `poolside/Laguna-S-2.1-NVFP4` |
+| Model revision | `07614121b31898586430f189d27a25a0be310843` |
+| DFlash revision | `723794750422b3efbf3a7b3af76dffb4ba035943` |
+| API | OpenAI-compatible `/v1`, Bearer-authenticated |
+| Local endpoint | `http://127.0.0.1:8000/v1` |
+| Reasoning | Dedicated thinking-off lane; caller overrides rejected |
+| Default profile | `interactive`, DFlash K=7, maximum 8 sequences |
+| Remote exposure | Spark Tailscale IPv4 only, after qualification |
 
-Do not treat planned commands in this document as verified until the status is
-updated after a successful live smoke test.
+## Operator paths
 
-## Safety gate
-
-The first launch binds only to `127.0.0.1:8000`. Tailnet publication is a
-separate action and is blocked until the benchmark release marker exists:
-
-`models/lagunalab2.1/deploy/bench-results/READY_FOR_TAILNET`
-
-## Prepared paths
-
-- Active configuration and deployment:
-  `models/lagunalab2.1`
-- Clean upstream reference clone:
-  `$HOME/laguna-s21-lab`
-- Target model:
-  `$MODEL_ROOT/poolside--Laguna-S-2.1-NVFP4-0761412`
-- DFlash model:
-  `$MODEL_ROOT/poolside--Laguna-S-2.1-DFlash-NVFP4`
-- Persistent FlashInfer cache:
-  `$FLASHINFER_CACHE_ROOT`
+- Configuration: `models/lagunalab2.1`
+- Target weights:
+  `${MODEL_ROOT:-$HOME/models/hf}/poolside--Laguna-S-2.1-NVFP4-0761412`
+- DFlash weights:
+  `${MODEL_ROOT:-$HOME/models/hf}/poolside--Laguna-S-2.1-DFlash-NVFP4`
+- FlashInfer cache:
+  `${FLASHINFER_CACHE_ROOT:-$HOME/models/flashinfer-cache}`
 - API key:
-  `models/lagunalab2.1/deploy/secrets/vllm_api_key`
+  `${LAGUNA_API_KEY_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/laguna-s21/vllm_api_key}`
+- Generated evidence:
+  `models/lagunalab2.1/deploy/bench-results`
 
-## Docker access
+The key, weights, and caches are outside the repository. Generated evidence is
+inside an ignored directory.
 
-Docker access is active for the current user. The image was rebuilt and the
-service recreated successfully on 2026-07-29.
-
-## Localhost lifecycle
+## Start and verify
 
 ```bash
 cd models/lagunalab2.1/deploy
-./service.sh install
+./service.sh up
+./service.sh status
 ./service.sh logs
 ```
 
-The service initially publishes only on `127.0.0.1:8000`. First startup is
-expected to spend roughly 10–15 minutes loading weights, compiling FlashInfer
-kernels, and capturing CUDA graphs.
-
-The verified image from the 2026-07-29 hardening run is
-`sha256:816fc16bcd1f74a37a5c7436b59290708b1365fbfafdfacff853473e553059e1`.
-Check current state with:
+After startup completes:
 
 ```bash
-./service.sh status
 ./smoke-test.sh
 ```
 
-## Request and reasoning policy
+Do not use `/v1/models` alone as a readiness probe. A small completed
+generation is the first proof that weights and kernels are ready.
 
-The deployment-owned middleware and chat template enforce these rules:
-
-- unknown top-level Chat Completions fields return HTTP 400;
-- unknown `chat_template_kwargs` return HTTP 400;
-- `enable_thinking=true`, `preserve_thinking=true`, non-`none`
-  `reasoning_effort`, thinking-token budgets, and per-request chat templates
-  are rejected on generation requests;
-- Responses API reasoning configuration is rejected;
-- empty prior-turn reasoning is omitted rather than rendered as
-  `<think></think>`;
-- real prior reasoning remains renderable under both `reasoning` and
-  `reasoning_content`;
-- render-only requests may inspect the thinking-mode template without
-  generating tokens.
-
-The live engine selected the native `FLASHINFER_CUTLASS` NVFP4 MoE backend.
-This is the runtime tell required to rule out a quantization-label-only
-conclusion.
-
-## Required pre-exposure benchmarks
+## Stop, restart, and rebuild
 
 ```bash
-cd models/lagunalab2.1/deploy
+./service.sh restart
+./service.sh down
+./service.sh build
+./service.sh install
+```
+
+`install` rebuilds without cache and recreates the service on loopback.
+Weights and compiled caches remain on the host after `down`.
+
+## Required qualification
+
+```bash
+./bootstrap-benchmark-tools.sh
 ./benchmarks/run-all-required.sh
 ```
 
-This runs:
-
-1. authentication/model/thinking-off smoke;
-2. native Poolside tool parsing and two-turn tool-result replay;
-3. mixed-length concurrent request isolation;
-4. generated 32K-token semantic fact recall;
-5. the same-GB10 Hermes serving protocol;
-6. all 164 HumanEval+ tasks, with generated code executed inside a
-   network-disabled restricted container.
-
 Only a complete pass creates
-`bench-results/READY_FOR_TAILNET`.
+`bench-results/READY_FOR_TAILNET`. Review the JSON summaries and latest HTML
+dashboard before publication.
+
+## Endpoint diagnostics
+
+```bash
+./run-minefield-doctor.sh
+```
+
+This runs the pinned, checksum-verified thinking-stack preflight from
+[Blackwellboy/model-serving-minefield](https://github.com/Blackwellboy/model-serving-minefield).
+Treat PROBLEMS as actionable, and do not treat INCONCLUSIVE or COULD NOT CHECK
+as clean. The doctor does not verify the CUDA toolchain, quantization backend,
+memory pressure, or benchmark design.
 
 ## Tailnet publication
 
-After reviewing benchmark results:
-
 ```bash
+tailscale ip -4
 ./service.sh expose-tailnet
 ```
 
-This recreates the port mapping on the Spark's Tailscale IPv4 address. It does
-not publish on the LAN address or `0.0.0.0`.
+Publication fails if the benchmark marker is absent or no Tailscale IPv4 is
+available. The action binds only the Spark’s Tailscale address.
+
+## Upgrade procedure
+
+1. Keep the existing weights, key, and known-good image available.
+2. Review changes to every image, wheel, model, and draft pin.
+3. Update hashes and expected byte totals together with the pin change.
+4. Build under a new image tag when comparing old and new runtimes.
+5. Start on loopback and run the smoke test, Minefield doctor, and complete
+   required qualification.
+6. Publish only after reviewing the new summaries.
+
+Never move a mutable tag into an existing result record.
+
+## Rollback procedure
+
+1. Run `./service.sh down`.
+2. Restore the last known-good tracked configuration or image tag without
+   changing the external key.
+3. Run `./service.sh up`.
+4. Require a completed `./smoke-test.sh` before returning traffic.
+5. Re-run any benchmark stage affected by the failed change.
+
+Do not use destructive Git commands to roll back a dirty worktree; preserve
+unrelated operator changes.
+
+## Incident checks
+
+```bash
+./service.sh status
+./service.sh logs
+docker ps -a
+free -h
+ss -ltnp | grep ':8000'
+./run-minefield-doctor.sh
+```
+
+Start from the first launch rejection or error rather than the final health
+timeout. The detailed symptom-to-fix table is in the
+[troubleshooting guide](deploy/README.md#troubleshooting).

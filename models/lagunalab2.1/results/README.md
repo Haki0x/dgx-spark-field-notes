@@ -17,7 +17,7 @@ speculative tokens, the interactive vLLM profile, and thinking disabled.
 
 | Check | Result |
 | --- | --- |
-| OpenAI-compatible cold prefill | Peak 3,129.6 tok/s at 16K; 1,920.5 tok/s at 128K |
+| Cold prefill | Peak 3,129.6 tok/s at 16K; 1,920.5 tok/s at 128K |
 | 128K generation | 23.2 tok/s; 68.96s TTFT |
 | Semantic long-context recall | 12/12 exact facts at 239,935 prompt tokens |
 | Native tools | 6/6, including tool-result replay |
@@ -41,3 +41,8 @@ general model ranking.
 Only curated artifacts are published. Raw model responses, generated programs,
 logs, credentials, local paths, hostnames, private addresses, and environment
 metadata remain excluded.
+
+To reproduce the full gate, follow the
+[DGX Spark deployment and benchmark guide](../deploy/README.md#run-the-required-benchmark-gate).
+These figures describe this pinned image, model revision, draft revision, and
+profile on one machine; they are not a general model leaderboard.

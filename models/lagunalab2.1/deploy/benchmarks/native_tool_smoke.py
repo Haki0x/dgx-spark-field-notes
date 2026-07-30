@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small native-tools gate for the Laguna poolside_v1 serving path."""
+"""Small OpenAI-compatible native-tools gate."""
 
 from __future__ import annotations
 
@@ -9,21 +9,42 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from benchmark_http import assistant_message, load_api_key, post_json, reasoning_text
+from benchmark_http import (
+    DEFAULT_API_KEY_FILE,
+    assistant_message,
+    load_api_key,
+    post_json,
+    reasoning_text,
+)
 from public_artifact import write_public_json
 
 
 DEPLOY_DIR = Path(__file__).resolve().parents[1]
 KEY_FILE = Path(
-    os.environ.get("LAGUNA_API_KEY_FILE", DEPLOY_DIR / "secrets/vllm_api_key")
+    os.environ.get(
+        "BENCH_API_KEY_FILE",
+        DEFAULT_API_KEY_FILE,
+    )
 )
-BASE_URL = os.environ.get("LAGUNA_BASE_URL", "http://127.0.0.1:8000/v1")
-MODEL = "poolside/Laguna-S-2.1-NVFP4"
+BASE_URL = os.environ.get(
+    "BENCH_BASE_URL",
+    os.environ.get("LAGUNA_BASE_URL", "http://127.0.0.1:8000/v1"),
+)
+MODEL = os.environ.get("BENCH_MODEL", "poolside/Laguna-S-2.1-NVFP4")
 OUT = Path(
     os.environ.get(
-        "LAGUNA_TOOL_BENCH_OUT",
-        DEPLOY_DIR / "bench-results/native-tool-smoke.json",
+        "BENCH_TOOL_OUTPUT",
+        os.environ.get(
+            "LAGUNA_TOOL_BENCH_OUT",
+            DEPLOY_DIR / "bench-results/native-tool-smoke.json",
+        ),
     )
+)
+BENCHMARK_NAME = os.environ.get(
+    "BENCH_TOOL_NAME", "laguna_native_tool_smoke_v2"
+)
+TOOL_RESULT_SENTINEL = os.environ.get(
+    "BENCH_TOOL_SENTINEL", "LAGUNA_TOOL_RESULT_6F2C9A"
 )
 
 TOOLS = [
@@ -178,6 +199,7 @@ def call(
         "parallel_tool_calls": False,
         "temperature": 0,
         "max_tokens": 256,
+        "chat_template_kwargs": {"enable_thinking": False},
     }
     try:
         payload = requester(body, api_key)
@@ -235,7 +257,7 @@ def tool_round_trip(
 ) -> dict[str, Any]:
     case_name = "tool_result_round_trip"
     path = "/srv/app/replay.txt"
-    sentinel = "LAGUNA_TOOL_RESULT_6F2C9A"
+    sentinel = TOOL_RESULT_SENTINEL
     first_body = {
         "model": MODEL,
         "messages": [
@@ -338,7 +360,7 @@ def main() -> None:
     rows = [call(case, api_key) for case in CASES]
     rows.append(tool_round_trip(api_key))
     summary = {
-        "benchmark": "laguna_native_tool_smoke_v2",
+        "benchmark": BENCHMARK_NAME,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "model": MODEL,
         "passed": all(row["passed"] for row in rows),

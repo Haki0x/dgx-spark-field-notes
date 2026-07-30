@@ -1,6 +1,4 @@
-# Operator-local credentials and generated evidence never belong in Git.
-deploy/secrets/*
-!deploy/secrets/.gitkeep
+# Operator-local credentials live outside the repository.
 deploy/bench-results/*
 !deploy/bench-results/.gitkeep
 deploy/.env

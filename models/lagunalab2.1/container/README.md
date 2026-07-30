@@ -1,87 +1,119 @@
-# Laguna S 2.1 NVFP4 + DFlash (Hermes recipe)
+# Laguna S 2.1 NVFP4 + DFlash container
 
-Independent DGX Spark / GB10 serving recipe for `poolside/Laguna-S-2.1-NVFP4`
-with the matched DFlash draft. Flags derived from Poolside's HF card, public
-community measurements, and an independent 20-cell K×seqs sweep on our own
-benchmark protocol (2026-07-23). Not a fork of any third-party release contract.
+This directory builds the pinned vLLM/FlashInfer runtime used by the
+[DGX Spark deployment guide](../deploy/README.md). Most operators should use
+the Compose workflow in `../deploy`; this page documents the image contract
+for auditing or manual execution.
 
-## Profiles (SERVE_PROFILE env)
+The image contains the runtime, strict request middleware, and deployment-owned
+chat template. Model weights and credentials are mounted at runtime and are
+never copied into the image.
 
-| Profile | K (DFlash) | max-num-seqs | Use |
-|---------|-----------|--------------|-----|
-| `production` (default) | 7 | 32 | best overall/code medians + multi-seq aggregate |
-| `interactive` | 7 | 8 | best tool/prose medians, lighter scheduler |
+## Serving profiles
 
-Both: 12 GiB KV pin (`--kv-cache-memory-bytes 12884901888` ≈ 327K tokens of
-fp8 KV), prefix caching + chunked prefill, batched 8192, FLASHINFER attention,
-262,144 context, `top_k=20` temp 0.7 top_p 0.95, `VLLM_USE_DEEP_GEMM=0`
-(measured inert on this path; pinned for explicitness).
+| Profile | DFlash K | Maximum sequences | Intended use |
+| --- | ---: | ---: | --- |
+| `interactive` | 7 | 8 | Default Compose profile; lower scheduler pressure |
+| `production` | 7 | 32 | Higher, validated concurrency |
+
+Both profiles use:
+
+- 262,144-token maximum context;
+- 12 GiB FP8 KV-cache reservation;
+- prefix caching and chunked prefill;
+- 8,192 maximum batched tokens;
+- FlashInfer attention;
+- `temperature=0.7`, `top_p=0.95`, and `top_k=20` generation defaults;
+- native `poolside_v1` reasoning and tool parsers.
+
+See [`VERSIONS.md`](VERSIONS.md) for the base-image digest, FlashInfer pins,
+wheel hashes, target revision, and draft revision.
 
 ## Quantization path
 
-The server does not pass a `--quantization` override. vLLM automatically reads
-the checkpoint's `quantization_config` and loads it through
-`compressed-tensors`. The checkpoint default is **expert-only W4A4 NVFP4**:
+The server does not force a `--quantization` value. vLLM reads the
+checkpoint’s `compressed-tensors` configuration:
 
-- the 256 routed experts' `gate_proj`, `up_proj`, and `down_proj` weights and
-  input activations use NVFP4 with group size 16 and FP8 scales;
-- attention projections, the shared expert, router/gates, the first dense MLP
+- the 256 routed experts’ `gate_proj`, `up_proj`, and `down_proj` weights and
+  input activations use expert-only W4A4 NVFP4 with group size 16 and FP8
+  scales;
+- attention projections, the shared expert, router/gates, first dense MLP
   layer, and `lm_head` remain BF16;
-- the KV cache is separately configured as FP8 with `--kv-cache-dtype fp8`.
+- the KV cache is configured separately as FP8.
 
-This is the checkpoint's default quantization layout, not full-model NVFP4.
-Runtime verification with the pinned vLLM 0.25.1 build reports
-`quantization=compressed-tensors`, `moe_backend='auto'`, and selection of the
-native `FLASHINFER_CUTLASS` NVFP4 MoE backend. No experimental backend is
-explicitly requested; in particular, the FlashInfer B12X backend is not
-selected.
+The startup log must select the native `FLASHINFER_CUTLASS` NVFP4 MoE backend.
+The checkpoint label is not enough to establish the runtime kernel path.
 
-## Build
+## Build manually
 
-Weights stay on the host. Never bake model weights into the image.
+From this directory:
 
 ```bash
-docker build --no-cache -t laguna-s21-nvfp4:hermes .
+docker build --pull --no-cache \
+  -t laguna-s21-nvfp4:thinking-off .
 ```
 
-## Run
+The build fails if the pinned FlashInfer packages cannot be installed or their
+versions do not match.
+
+## Run manually
+
+The Compose path is safer and includes health checks. For an equivalent manual
+loopback launch:
 
 ```bash
-docker run --gpus all --ipc=host --shm-size 32g \
-  --ulimit memlock=-1 --ulimit stack=67108864 \
-  -e HOST=0.0.0.0 -e PORT=8000 -e SERVE_PROFILE=production \
-  -v /path/to/models/hf:/models/hf \
-  -p 8000:8000 laguna-s21-nvfp4:hermes
+MODEL_ROOT="${MODEL_ROOT:-$HOME/models/hf}"
+FLASHINFER_CACHE_ROOT="${FLASHINFER_CACHE_ROOT:-$HOME/models/flashinfer-cache}"
+KEY_FILE="${LAGUNA_API_KEY_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/laguna-s21/vllm_api_key}"
+
+test -f "$MODEL_ROOT/poolside--Laguna-S-2.1-NVFP4-0761412/config.json"
+test -f "$MODEL_ROOT/poolside--Laguna-S-2.1-DFlash-NVFP4/config.json"
+test -s "$KEY_FILE"
+mkdir -p "$FLASHINFER_CACHE_ROOT"
+
+docker run --rm --name laguna-s21 \
+  --gpus all \
+  --ipc=host \
+  --shm-size 32g \
+  --ulimit memlock=-1 \
+  --ulimit stack=67108864 \
+  -e HOST=0.0.0.0 \
+  -e PORT=8000 \
+  -e SERVE_PROFILE=interactive \
+  -e ENABLE_THINKING=false \
+  -e REQUIRE_API_KEY=1 \
+  -e VLLM_API_KEY_FILE=/run/secrets/vllm_api_key \
+  -v "$MODEL_ROOT:/models/hf:ro" \
+  -v "$FLASHINFER_CACHE_ROOT:/root/.cache/flashinfer" \
+  -v "$KEY_FILE:/run/secrets/vllm_api_key:ro" \
+  -p 127.0.0.1:8000:8000 \
+  laguna-s21-nvfp4:thinking-off
 ```
 
-First start takes ~10 to 15 min (weight load + FlashInfer JIT + CUDA graph
-capture). Mount a persistent FlashInfer cache to speed later starts. Private
-binds: set `-e HOST=<your-ip>`; no operator IPs are baked into the image.
+The first start normally takes 10–15 minutes. Persisting the FlashInfer cache
+avoids recompiling every kernel on later starts.
 
-The entrypoint fails closed: missing weights/draft mounts, unknown profile, or
-a broken FlashInfer install refuse to serve (`HERMES_LAUNCH_REJECTED`), and it
-prints the effective vllm cmdline before exec.
+## Fail-closed launch contract
 
-This image also installs a strict request middleware and a pinned local chat
-template. Generation requests cannot override the thinking-off policy through
-`chat_template_kwargs`, `reasoning_effort`, a thinking-token budget, or a
-per-request template. Unknown top-level chat fields and unknown template
-kwargs return HTTP 400. Render-only requests may select thinking mode so the
-template can be inspected without generating tokens; empty prior-turn
-reasoning is omitted rather than rendered as `<think></think>`.
+The entrypoint refuses to serve when:
 
-## Measured (conditions matter)
+- the target or DFlash snapshot is missing;
+- the API key file is absent or unreadable;
+- `SERVE_PROFILE` or `ENABLE_THINKING` is invalid;
+- the local chat template or request middleware is missing;
+- FlashInfer cannot be imported.
 
-Hermes bench v1 (our protocol: agent-shaped prompts, depths 1 to 64K, streaming,
-decode=(n−1)/(t_last−t_first)), single GB10, production profile: c=1 overall
-median 23.4 tok/s; code median 45.8; prose floor 18.4; c=4 aggregate 61.7;
-TTFT ~330 ms. Cold long-context (no prefix-cache reuse): 100K tokens → TTFT
-45.6 s, decode ~19 tok/s; 209K → TTFT 133 s, decode ~14 to 18 tok/s.
+Generation requests cannot override the thinking-off policy through
+`chat_template_kwargs`, `reasoning_effort`, thinking-token budgets, or a
+per-request chat template. Unknown top-level chat fields and unknown template
+kwargs return HTTP 400. Empty prior-turn reasoning is omitted, while actual
+marked reasoning remains renderable for history validation.
 
-See `VERSIONS.md` for every pin (base digest, FlashInfer wheel sha256s, model
-and draft revisions).
+The entrypoint prints the effective vLLM command line but never prints the
+Bearer key.
 
 ## License
 
-Hermes-original scripts: MIT. Third-party: vLLM/FlashInfer Apache-2.0; model
-weights under Poolside's OpenMDW-1.1 (not distributed in this image).
+The original serving recipe and benchmark scripts are MIT. vLLM and
+FlashInfer are Apache-2.0. Model weights remain under Poolside’s OpenMDW-1.1
+terms and are not redistributed by this image or repository.

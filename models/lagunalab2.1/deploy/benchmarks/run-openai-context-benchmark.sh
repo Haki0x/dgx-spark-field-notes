@@ -3,13 +3,14 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DEPLOY_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
-KEY_FILE="$DEPLOY_DIR/secrets/vllm_api_key"
+KEY_FILE="${LAGUNA_API_KEY_FILE:-${XDG_CONFIG_HOME:-${HOME}/.config}/laguna-s21/vllm_api_key}"
 RESULT_DIR="${LAGUNA_CONTEXT_BENCH_OUT:-$DEPLOY_DIR/bench-results/openai-context}"
+REQUIRE_API_KEY="${LAGUNA_CONTEXT_BENCH_REQUIRE_API_KEY:-1}"
 
 UPSTREAM_URL="https://github.com/ivanfioravanti/llm_context_benchmarks.git"
 UPSTREAM_REVISION="622aabc424ac9783f18c7db8621f8422d20250a7"
-BASE_URL="http://127.0.0.1:8000/v1"
-MODEL="poolside/Laguna-S-2.1-NVFP4"
+BASE_URL="${LAGUNA_CONTEXT_BENCH_BASE_URL:-http://127.0.0.1:8000/v1}"
+MODEL="${LAGUNA_CONTEXT_BENCH_MODEL:-poolside/Laguna-S-2.1-NVFP4}"
 CONTEXTS="${LAGUNA_CONTEXT_BENCH_CONTEXTS:-0.5,1,2,4,8,16,32,64,128}"
 MAX_TOKENS="${LAGUNA_CONTEXT_BENCH_MAX_TOKENS:-128}"
 RUNS="${LAGUNA_CONTEXT_BENCH_RUNS:-1}"
@@ -50,10 +51,15 @@ if (($#)); then
   esac
 fi
 
-[[ -s "$KEY_FILE" ]] || {
-  echo "API key is missing at $KEY_FILE." >&2
-  exit 1
-}
+if [[ "$REQUIRE_API_KEY" == "1" ]]; then
+  [[ -s "$KEY_FILE" ]] || {
+    echo "API key is missing at $KEY_FILE." >&2
+    exit 1
+  }
+elif [[ "$REQUIRE_API_KEY" != "0" ]]; then
+  echo "LAGUNA_CONTEXT_BENCH_REQUIRE_API_KEY must be 0 or 1." >&2
+  exit 64
+fi
 
 [[ "$MAX_TOKENS" =~ ^[1-9][0-9]*$ ]] || {
   echo "LAGUNA_CONTEXT_BENCH_MAX_TOKENS must be a positive integer." >&2
@@ -98,7 +104,11 @@ python3 -m venv --system-site-packages "$venv_dir"
   "openai==2.33.0"
 
 export OPENAI_API_KEY
-OPENAI_API_KEY="$(<"$KEY_FILE")"
+if [[ "$REQUIRE_API_KEY" == "1" ]]; then
+  OPENAI_API_KEY="$(<"$KEY_FILE")"
+else
+  OPENAI_API_KEY="EMPTY"
+fi
 
 (
   cd -- "$source_dir"

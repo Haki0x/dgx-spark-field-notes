@@ -106,10 +106,11 @@ separately.
 
 ## Public artifact policy
 
-Secrets and raw benchmark evidence remain ignored under `deploy/bench-results/`
-and `deploy/secrets/`. Gate summaries are validated before use and may contain
-only model/configuration labels, generic DGX Spark context, timestamps, and
-metrics. They must not contain credentials, hostnames, private addresses,
+The API key lives outside the repository under the user configuration
+directory. Raw benchmark evidence remains ignored under
+`deploy/bench-results/`. Gate summaries are validated before use and may
+contain only model/configuration labels, generic DGX Spark context, timestamps,
+and metrics. They must not contain credentials, hostnames, private addresses,
 usernames, home-directory paths, environment dumps, or command lines. The
 release marker stores result paths relative to `bench-results/`.
 

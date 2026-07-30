@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-KEY_FILE="$SCRIPT_DIR/secrets/vllm_api_key"
+KEY_FILE="${LAGUNA_API_KEY_FILE:-${XDG_CONFIG_HOME:-${HOME}/.config}/laguna-s21/vllm_api_key}"
 BASE_URL="${LAGUNA_BASE_URL:-http://127.0.0.1:8000/v1}"
 ROOT_URL="${BASE_URL%/v1}"
 MODEL="poolside/Laguna-S-2.1-NVFP4"

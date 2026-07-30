@@ -96,10 +96,9 @@ Secrets are intentionally not recorded here.
   - validate the thinking flag
   - require an API key
   - read the key from a mounted secret without displaying it
-- Generated a 32-byte random API key at
-  `models/lagunalab2.1/deploy/secrets/vllm_api_key`.
-  Confirmed permissions `0600`; did not print or log its contents.
-- Added the secret path to `.gitignore`.
+- Generated a 32-byte random API key with permissions `0600`; did not print or
+  log its contents. The live key now resides outside the repository at
+  `${XDG_CONFIG_HOME:-$HOME/.config}/laguna-s21/vllm_api_key`.
 - Validated all shell scripts with `bash -n`, Python files with
   `python -m py_compile`, the Compose document with `docker compose config`,
   and the repository patch with `git diff --check`.
@@ -275,3 +274,14 @@ Secrets are intentionally not recorded here.
 - Regenerated the final serving dashboard and published only a curated chart,
   dashboard, CSV, and compact summary. Raw responses, generated programs,
   logs, and operator-local metadata remain ignored.
+
+### Repository hygiene hardening
+
+- Moved the live API key from the ignored deployment directory to
+  `${XDG_CONFIG_HOME:-$HOME/.config}/laguna-s21/vllm_api_key`.
+- Updated Compose, lifecycle, smoke, benchmark, and doctor tooling to read the
+  external key path.
+- Scanned the complete Git history and working tree with Gitleaks 8.30.1; no
+  committed findings were reported, and the live key was not present in
+  history.
+- Added a pinned GitHub Actions Gitleaks scan for every push and pull request.
