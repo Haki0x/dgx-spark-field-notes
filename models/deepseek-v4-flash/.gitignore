@@ -1,0 +1,6 @@
+# Exact upstream MiaAI-Lab launcher caches and evidence stay local.
+.cache/
+*.log
+*.gguf
+**/__pycache__/
+*.pyc

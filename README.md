@@ -59,6 +59,7 @@ method notes, and the limits of these measurements.
 | --- | --- | --- |
 | Laguna S 2.1 | Hardened vLLM + DFlash serving, tools, long context, correctness, and performance | [Overview](models/lagunalab2.1/README.md) · [Getting started](models/lagunalab2.1/deploy/README.md) · [Results](models/lagunalab2.1/results/README.md) · [Benchmark plan](models/lagunalab2.1/BENCHMARK_PLAN.md) |
 | Qwen3.6 27B NVFP4 + DFlash | Pinned vLLM/DFlash serving recipe and same-host capability/performance qualification | [Overview](models/qwen3.6-27b-nvfp4-dflash/README.md) · [Results](models/qwen3.6-27b-nvfp4-dflash/results/README.md) · [Deployment](models/qwen3.6-27b-nvfp4-dflash/deploy/README.md) |
+| DeepSeek V4 Flash | Exact MiaAI-Lab / ds4 baseline on one Spark, context/batch throughput through 256k, AtomicChat GGUF comparison | [Overview](models/deepseek-v4-flash/README.md) · [Results](models/deepseek-v4-flash/results/README.md) |
 
 ## Repository map
 
